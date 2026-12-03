@@ -3,8 +3,6 @@
 const WAITLIST_ENDPOINT = "https://script.google.com/macros/s/AKfycbwT7WBTR8Uv3l1uxmtOD4pJfX8fzwdwKQIHxwNxTPEQRjvSBwLaWFypTqkqFGtnsUOp/exec";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-// Esports show only when index.html's <head> turns them on
-const esportsOn = document.documentElement.classList.contains("esports");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -17,8 +15,8 @@ const MSG = {
   "form.timeout": "It's taking longer than expected. Check your connection and try again.",
   "done.joined": "You're on the list. We'll be in touch.",
   "done.duplicate": "You're already on the list. See you soon.",
-  "done.hint": "You're on the list. We'll be in touch. Use your school email (like you@tec.mx) to keep your place when you get the app.",
-  "done.duplicateHint": "You're already on the list. See you soon. Use your school email (like you@tec.mx) to keep your place when you get the app.",
+  "done.hint": "You're on the list. We'll be in touch. Use your school email (like you@tec.mx or you@hawk.illinoistech.edu) to keep your place when you get the app.",
+  "done.duplicateHint": "You're already on the list. See you soon. Use your school email (like you@tec.mx or you@hawk.illinoistech.edu) to keep your place when you get the app.",
   "done.inApp": "You're already in. Get masUNO on the App Store.",
   "done.details": "Thanks! We'll let you know when plans go live near you.",
   "dlg.title": "You're in",
@@ -75,8 +73,8 @@ function flash(el, name, ms) {
 }
 
 // ---------- Launch countdown ----------
-// Version 1.0: noon in Chicago on Dec 10 (CST, UTC-6). The date shown to visitors is in index.html.
-const LAUNCH_AT = Date.parse("2026-12-10T12:00:00-06:00");
+// Version 1.0: 5 PM in Chicago on Dec 15 (CST, UTC-6). The date shown to visitors is in index.html.
+const LAUNCH_AT = Date.parse("2026-12-15T17:00:00-06:00");
 const countdown = document.querySelector("[data-countdown]");
 if (countdown) {
   // Each number slides in when it changes
@@ -144,14 +142,74 @@ navLinks.forEach((a) => {
 const hero = document.querySelector(".hero");
 const heroArt = document.querySelector(".hero-art");
 const sportSwitch = document.querySelector(".sport-switch");
-const sportChips = [...sportSwitch.querySelectorAll(".sport-chip")].filter((c) => esportsOn || !("esports" in c.dataset));
-let sportIndex = 0;
+const sportChips = [...sportSwitch.querySelectorAll(".sport-chip")];
+
+// One segment per kind (sports, esports), in the order the chips' data-kind first appears.
+// Only the kind on the court shows its dots; the other folds into its label.
+const kinds = [...new Set(sportChips.map((c) => c.dataset.kind))].map((kind) => {
+  const el = sportSwitch.querySelector(`.kind[data-kind="${kind}"]`);
+  return { kind, el, label: el.querySelector(".kind-label"), dots: el.querySelector(".kind-dots"), chips: sportChips.filter((c) => c.dataset.kind === kind) };
+});
+const kindOf = (chip) => kinds.find((k) => k.kind === chip.dataset.kind);
+
+// Autoplay starts on the activity pressed in index.html (Valorant: esports lead), runs through the
+// rest of its kind, then the other kinds, then starts over.
+const startChip = sportChips.find((c) => c.getAttribute("aria-pressed") === "true") || sportChips[0];
+const playOrder = [kindOf(startChip), ...kinds.filter((k) => k !== kindOf(startChip))].flatMap((k) => k.chips);
+let sportIndex = playOrder.indexOf(startChip);
+let kindShown = null;
 
 function showSport(i) {
   sportIndex = i;
-  hero.dataset.sport = sportChips[i].dataset.pick;
-  sportChips.forEach((c, j) => c.setAttribute("aria-pressed", j === i));
+  const chip = playOrder[i];
+  const next = kindOf(chip);
+  const swapping = kindShown && next !== kindShown;
+  const before = swapping && !reduceMotion ? kinds.map((k) => k.el.getBoundingClientRect().width) : null;
+  hero.dataset.sport = chip.dataset.pick;
+  hero.dataset.kind = chip.dataset.kind;
+  if (chip.dataset.team) hero.dataset.team = chip.dataset.team;
+  else delete hero.dataset.team;
+  if (swapping) next.el.classList.add("is-opening");
+  sportChips.forEach((c) => c.setAttribute("aria-pressed", c === chip));
+  kinds.forEach((k) => {
+    const open = k === next;
+    k.el.classList.toggle("is-collapsed", !open);
+    k.dots.inert = !open;
+    k.label.inert = open;
+  });
+  if (before) springKinds(before);
+  void next.el.offsetWidth; // measure with the new pill at full size, then give the chips their transitions back
+  next.el.classList.remove("is-opening");
+  kindShown = next;
 }
+
+// The pill springs from its old size to its new one: each segment goes from its old width to its
+// natural new width, then lets go of the width again. The width only transitions on that last step:
+// :root's interpolate-size would otherwise animate the steps to and from auto as well.
+function springKinds(before) {
+  kinds.forEach((k) => {
+    k.el.style.transition = "none";
+    k.el.style.width = "";
+  });
+  const after = kinds.map((k) => k.el.getBoundingClientRect().width);
+  const moving = kinds.filter((k, j) => Math.abs(after[j] - before[j]) > 0.5);
+  moving.forEach((k) => {
+    k.el.style.width = before[kinds.indexOf(k)] + "px";
+    k.el.classList.add("is-resizing");
+  });
+  void sportSwitch.offsetWidth;
+  kinds.forEach((k) => { k.el.style.transition = ""; });
+  moving.forEach((k) => { k.el.style.width = after[kinds.indexOf(k)] + "px"; });
+}
+kinds.forEach((k) => k.el.addEventListener("transitionend", (e) => {
+  if (e.target !== k.el || e.propertyName !== "width") return;
+  k.el.style.transition = "none";
+  k.el.style.width = "";
+  k.el.classList.remove("is-resizing");
+  void k.el.offsetWidth;
+  k.el.style.transition = "";
+}));
+showSport(sportIndex);
 
 // The active dot's fill is the timer (4.2s in styles.css): when it finishes, the next activity comes up.
 // Pausing pauses the fill, so it picks up where it left off.
@@ -160,13 +218,20 @@ const stopSports = () => sportSwitch.classList.add("is-paused");
 stopSports();
 if (reduceMotion) sportSwitch.classList.add("is-static");
 sportSwitch.addEventListener("animationend", (e) => {
-  if (e.target.classList.contains("dot-fill")) showSport((sportIndex + 1) % sportChips.length);
+  if (e.target.classList.contains("dot-fill")) showSport((sportIndex + 1) % playOrder.length);
 });
 
-// Stays on the chosen activity once someone picks one; pauses off screen and on hover or focus
-sportChips.forEach((chip, i) => chip.addEventListener("click", () => {
+// Stays on the chosen activity once someone picks one; pauses off screen and on hover or focus.
+// A folded kind's label counts as a pick of that kind's first activity.
+function pickSport(chip) {
   sportSwitch.classList.add("is-picked");
-  showSport(i);
+  showSport(playOrder.indexOf(chip));
+}
+sportChips.forEach((chip) => chip.addEventListener("click", () => pickSport(chip)));
+kinds.forEach((k) => k.label.addEventListener("click", () => {
+  const hadFocus = document.activeElement === k.label;
+  pickSport(k.chips[0]);
+  if (hadFocus) k.chips[0].focus({ preventScroll: true }); // the label folds away, so focus moves to its first dot
 }));
 ["pointerenter", "focusin"].forEach((type) => sportSwitch.addEventListener(type, stopSports));
 ["pointerleave", "focusout"].forEach((type) => sportSwitch.addEventListener(type, startSports));
@@ -313,7 +378,7 @@ document.querySelectorAll(".walkthrough").forEach((panel) => {
 const stage = document.querySelector(".demo-stage");
 const demoSteps = [...document.querySelectorAll(".demo-step")];
 const demoCount = stage.querySelector("[data-count]");
-const pinCount = [...stage.querySelectorAll(".pin")].filter((p) => esportsOn || !("esports" in p.dataset)).length;
+const pinCount = stage.querySelectorAll(".pin").length;
 const LEAVE_MS = 1100; // matches the delay before a full game leaves the map in styles.css
 let countTimer = null;
 
@@ -360,9 +425,20 @@ const copyLink = document.getElementById("copy-link");
 let signup = null; // { email, token, referralCode, position } from step 1
 let joinPending = false;
 
+// ?ref= is either a tagged link for a community (lowercase letters, digits and hyphens, up to 32,
+// like ?ref=iit-esports) or someone's personal invite code (8 capitals and digits, from Code.gs).
+// Read once on load; the language toggle doesn't reload the page, so it carries through.
+const LINK_TAG_RE = /^[a-z0-9-]{1,32}$/;
+const INVITE_CODE_RE = /^[A-Z2-9]{8}$/;
+const linkRef = (() => {
+  const ref = new URLSearchParams(window.location.search).get("ref") || "";
+  return LINK_TAG_RE.test(ref) || INVITE_CODE_RE.test(ref) ? ref : "";
+})();
+
+// Saved as the Sheet's Source. An invite code stays exactly as it came, so Code.gs can fill Referred by.
 function source() {
   const params = new URLSearchParams(window.location.search);
-  return params.get("ref") || params.get("utm_source") || document.referrer || "direct";
+  return linkRef || params.get("utm_source") || document.referrer || "direct";
 }
 
 // The time zone name (like "America/Monterrey"). The Apps Script turns it into a country and doesn't store it.

@@ -120,7 +120,7 @@ Whenever you share the waitlist, add `?ref=` and a short label to the end of the
 | A dorm or club group chat | `https://masuno-app.github.io/?ref=dorm-chat` |
 | A flyer | `https://masuno-app.github.io/?ref=flyer` |
 
-Use lowercase labels with no spaces, and reuse the same label for the same place so the counts add up. Links without a tag show up as the referring website, or as `direct`. `?utm_source=` works too, if a tool adds that instead.
+Labels can use lowercase letters, digits and hyphens, up to 32 characters (`?ref=iit-esports` for a club's Discord, for example); anything else is ignored. Reuse the same label for the same place so the counts add up. Personal invite codes (`?ref=ABCD2345`) keep working as before. Links without a tag show up as the referring website, or as `direct`. `?utm_source=` works too, if a tool adds that instead.
 
 ## Privacy pages
 
@@ -140,7 +140,9 @@ When someone asks to see, correct or delete their waitlist data, find their row 
 
 ## Writing copy for the page
 
-- **Plans, not games.** masUNO is broadening from pickup sports to activities in general (sports today, esports next, then things like hackathons). User-facing copy says "plan" (Spanish "plan"), never "game" or "reta". Sport-specific wording is fine only where the activity is known to be a sport, like Ricardo's 3v3 in the story section. Esports are Valorant, CS:GO and League of Legends, each in its own color (`--valorant`, `--csgo`, `--league`) with the screen art (`#court-screen`). **Esports are off for now:** every esports element carries `data-esports` and stays hidden until you uncomment the `esports` line in the inline script in `index.html`'s `<head>`. That one line turns on the hero slides, the Valorant pin on the demo map and the "What can I find on masUNO?" FAQ, and the hero carousel and map count follow it. Before turning it on, also add esports to `privacy.html`.
+- **Plans, not games.** masUNO is broadening from pickup sports to activities in general (sports and esports today, then things like hackathons). User-facing copy says "plan" (Spanish "plan"), never "game" or "reta". Sport-specific wording is fine only where the activity is known to be a sport, like Ricardo's 3v3 in the story section. The hero covers the app's whole catalog: 5 sports and 15 esports (Valorant through Marvel Rivals), each in its own color (`--valorant`, `--gta6` and so on) and each with a line in the host's speech bubble. Esports share the screen art (`#court-screen`) and are laid out by team size (`data-team` on the chip), not per game. The activity switcher has one segment per kind (`data-kind` on each chip): only the kind on the court shows its dots, and the other folds into a "Sports" or "Esports" label, as on the app's first onboarding screen. Esports lead: the hero loads on Valorant and plays the esports before the sports. They also show as the Valorant pin on the demo map and in the esports-first copy (the "What can I find on masUNO?" and "Isn't this just Discord?" FAQs, and the hero invite that names Chicago). 1.0 ships with esports, and `privacy.html` covers them: esports interests in the profile, and esports plans played online, which are pinned at the host's campus center as "Virtual".
+- **Every year, not just freshmen.** masUNO is for students in any year. Don't describe people as freshmen or first-years, in either language.
+- **Where masUNO is opening.** Signup is opening at Tec de Monterrey and in Chicago, starting with IIT, and copy can say so. Nothing is formal with any school: don't name contacts there or say a school has partnered with, endorsed or sponsored masUNO. Don't mention prizes, member counts or waitlist numbers, and don't promise online lobbies or Chicago sign-in before 1.0 ships.
 - **Never frame people as lonely.** Don't lead with loneliness stats or "making friends is hard." The angle is the opposite: the plan is looking for *you*, and you're the one they need.
 - **Only describe what the app does.** There's no skill-level setting, so don't mention casual vs. competitive. No-shows work like this: when someone drops out of a full plan, the app bumps the plan back to the top of the map on its own (the "Auto-repost" toggle in the Make a plan form, on by default). There's no Repost button for hosts to tap, and push notifications to nearby players or bookmarkers aren't in the first release, so don't mention pings or notifications.
 - **Both sides should be visible.** Players are the main audience, but the host's problem (refilling a no-show faster than the group chat) appears in the hero, the story section, the "I need players" tab and the FAQ. Keep it there when you change things.
@@ -153,6 +155,6 @@ The English source copy stays in the HTML and in the runtime messages at the top
 
 These come from the open decisions in DESIGN.md and show up on the page:
 
-- **Campus list** in the signup popup (Tec de Monterrey, IIT, UIC and Princeton for now). Marked with a `TODO` in `index.html`.
+- **Campus list** in the signup popup (Tec de Monterrey, IIT, UIC, Princeton and DePaul for now). Marked with a `TODO` in `index.html`.
 - **Wordmark:** written as `masUNO` in the nav and footer.
 - **Example number:** "4 min walk" in the demo plan cards is illustrative. Swap in real examples from testing when available.

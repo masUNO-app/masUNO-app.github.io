@@ -23,8 +23,6 @@
   <link rel="stylesheet" href="styles.css">
   <script>
     document.documentElement.classList.add("js");
-    // Esports (Valorant, CS:GO, League) stay hidden until they ship in the app. Uncomment to show them.
-    // document.documentElement.classList.add("esports");
   </script>
   <script src="i18n.js" defer></script>
   <script src="script.js" defer></script>
@@ -124,14 +122,14 @@
   <main id="main">
 
     <!-- ============ HERO: a full-bleed court with one open spot ============ -->
-    <section class="hero" data-sport="basketball">
+    <section class="hero" data-sport="valorant" data-kind="esports" data-team="5">
       <div class="hero-art" aria-hidden="true">
         <svg class="court-art" data-court="basketball"><use href="#court-basketball"/></svg>
         <svg class="court-art" data-court="tennis"><use href="#court-tennis"/></svg>
         <svg class="court-art" data-court="soccer"><use href="#court-soccer"/></svg>
         <svg class="court-art" data-court="volleyball"><use href="#court-volleyball"/></svg>
         <svg class="court-art" data-court="padel"><use href="#court-padel"/></svg>
-        <svg data-esports class="court-art" data-court="screen"><use href="#court-screen"/></svg>
+        <svg class="court-art" data-court="screen"><use href="#court-screen"/></svg>
       </div>
 
       <!-- The players take their positions as the sport changes. The open spot is a real button:
@@ -144,9 +142,21 @@
           <span class="say" data-say="soccer">Need 1 more for 5-a-side</span>
           <span class="say" data-say="volleyball">One more and we can start</span>
           <span class="say" data-say="padel">Need a fourth for padel</span>
-          <span data-esports class="say" data-say="valorant">Need a fifth for Valorant</span>
-          <span data-esports class="say" data-say="csgo">One more for a 5-stack</span>
-          <span data-esports class="say" data-say="league">Need a support for League</span>
+          <span class="say" data-say="valorant">Need a fifth for Valorant</span>
+          <span class="say" data-say="csgo">One more for a 5-stack</span>
+          <span class="say" data-say="league">Need a support for League</span>
+          <span class="say" data-say="gta6">Need a fourth for the crew</span>
+          <span class="say" data-say="minecraft">One more for the Minecraft build</span>
+          <span class="say" data-say="fortnite">Need a fourth for squads</span>
+          <span class="say" data-say="deadlock">Need a sixth for Deadlock</span>
+          <span class="say" data-say="rocketleague">Need a third for 3s</span>
+          <span class="say" data-say="tekken">Who's up next on Tekken?</span>
+          <span class="say" data-say="streetfighter">Winner stays on. You're up?</span>
+          <span class="say" data-say="roblox">Need one more for Roblox</span>
+          <span class="say" data-say="mariokart">Need a fourth for Mario Kart</span>
+          <span class="say" data-say="smash">One more for a Smash free-for-all</span>
+          <span class="say" data-say="overwatch">Need a fifth for Overwatch</span>
+          <span class="say" data-say="marvelrivals">Need a sixth for Rivals</span>
           <span class="say say-joined">We're on</span>
         </span>
         <span class="spot t2" aria-hidden="true"><span class="av p-mc">MC</span></span>
@@ -165,14 +175,36 @@
 
       <div class="wrap hero-body">
         <div class="sport-switch glass" role="group" aria-label="Pick an activity">
-          <button type="button" class="sport-chip" data-sport="basketball" data-pick="basketball" aria-pressed="true"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">🏀</span><span class="label">Basketball</span></button>
-          <button type="button" class="sport-chip" data-sport="tennis" data-pick="tennis" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">🎾</span><span class="label">Tennis</span></button>
-          <button type="button" class="sport-chip" data-sport="soccer" data-pick="soccer" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">⚽</span><span class="label">Soccer</span></button>
-          <button type="button" class="sport-chip" data-sport="volleyball" data-pick="volleyball" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">🏐</span><span class="label">Volleyball</span></button>
-          <button type="button" class="sport-chip" data-sport="padel" data-pick="padel" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">🏓</span><span class="label">Padel</span></button>
-          <button data-esports type="button" class="sport-chip" data-sport="valorant" data-pick="valorant" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">🎯</span><span class="label">Valorant</span></button>
-          <button data-esports type="button" class="sport-chip" data-sport="csgo" data-pick="csgo" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">💣</span><span class="label">CS:GO</span></button>
-          <button data-esports type="button" class="sport-chip" data-sport="league" data-pick="league" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">🐉</span><span class="label">League</span></button>
+          <div class="kind is-collapsed" data-kind="sport">
+            <button type="button" class="kind-label" aria-label="Show sports">Sports</button>
+            <div class="kind-dots">
+              <button type="button" class="sport-chip" data-kind="sport" data-sport="basketball" data-pick="basketball" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">🏀</span><span class="label">Basketball</span></button>
+              <button type="button" class="sport-chip" data-kind="sport" data-sport="tennis" data-pick="tennis" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">🎾</span><span class="label">Tennis</span></button>
+              <button type="button" class="sport-chip" data-kind="sport" data-sport="soccer" data-pick="soccer" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">⚽</span><span class="label">Soccer</span></button>
+              <button type="button" class="sport-chip" data-kind="sport" data-sport="volleyball" data-pick="volleyball" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">🏐</span><span class="label">Volleyball</span></button>
+              <button type="button" class="sport-chip" data-kind="sport" data-sport="padel" data-pick="padel" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">🏓</span><span class="label">Padel</span></button>
+            </div>
+          </div>
+          <div class="kind" data-kind="esports">
+            <button type="button" class="kind-label" aria-label="Show esports">Esports</button>
+            <div class="kind-dots">
+              <button type="button" class="sport-chip" data-kind="esports" data-sport="valorant" data-pick="valorant" data-team="5" aria-pressed="true"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">🎯</span><span class="label">Valorant</span></button>
+              <button type="button" class="sport-chip" data-kind="esports" data-sport="csgo" data-pick="csgo" data-team="5" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">💣</span><span class="label">CS:GO</span></button>
+              <button type="button" class="sport-chip" data-kind="esports" data-sport="league" data-pick="league" data-team="5" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">🐉</span><span class="label">League of Legends</span></button>
+              <button type="button" class="sport-chip" data-kind="esports" data-sport="gta6" data-pick="gta6" data-team="4" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">🌴</span><span class="label">GTA 6</span></button>
+              <button type="button" class="sport-chip" data-kind="esports" data-sport="minecraft" data-pick="minecraft" data-team="5" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">⛏️</span><span class="label">Minecraft</span></button>
+              <button type="button" class="sport-chip" data-kind="esports" data-sport="fortnite" data-pick="fortnite" data-team="4" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">🪂</span><span class="label">Fortnite</span></button>
+              <button type="button" class="sport-chip" data-kind="esports" data-sport="deadlock" data-pick="deadlock" data-team="6" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">🔮</span><span class="label">Deadlock</span></button>
+              <button type="button" class="sport-chip" data-kind="esports" data-sport="rocketleague" data-pick="rocketleague" data-team="3" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">🚗</span><span class="label">Rocket League</span></button>
+              <button type="button" class="sport-chip" data-kind="esports" data-sport="tekken" data-pick="tekken" data-team="2" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">👊</span><span class="label">Tekken</span></button>
+              <button type="button" class="sport-chip" data-kind="esports" data-sport="streetfighter" data-pick="streetfighter" data-team="2" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">🥋</span><span class="label">Street Fighter</span></button>
+              <button type="button" class="sport-chip" data-kind="esports" data-sport="roblox" data-pick="roblox" data-team="5" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">🧱</span><span class="label">Roblox</span></button>
+              <button type="button" class="sport-chip" data-kind="esports" data-sport="mariokart" data-pick="mariokart" data-team="4" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">🏎️</span><span class="label">Mario Kart</span></button>
+              <button type="button" class="sport-chip" data-kind="esports" data-sport="smash" data-pick="smash" data-team="4" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">💥</span><span class="label">Super Smash Bros.</span></button>
+              <button type="button" class="sport-chip" data-kind="esports" data-sport="overwatch" data-pick="overwatch" data-team="5" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">🛡️</span><span class="label">Overwatch</span></button>
+              <button type="button" class="sport-chip" data-kind="esports" data-sport="marvelrivals" data-pick="marvelrivals" data-team="6" aria-pressed="false"><span class="dot-fill" aria-hidden="true"></span><span class="dot-emoji" aria-hidden="true">🦸</span><span class="label">Marvel Rivals</span></button>
+            </div>
+          </div>
         </div>
 
         <div class="hero-card load rise">
@@ -191,7 +223,7 @@
           <div class="hero-side">
             <!-- Countdown to 1.0. script.js fills in the numbers (LAUNCH_AT) and hides this block once launch passes. -->
             <div class="countdown" data-countdown>
-              <p class="countdown-label"><svg class="i"><use href="#i-clock"/></svg><span>masUNO 1.0 · Dec 10 · 12 PM Chicago</span></p>
+              <p class="countdown-label"><svg class="i"><use href="#i-clock"/></svg><span>masUNO 1.0 · Dec 15 · 5 PM Chicago</span></p>
               <div class="countdown-units" role="timer">
                 <span class="countdown-unit"><strong data-unit="days">00</strong> <span>Days</span></span>
                 <span class="countdown-unit"><strong data-unit="hours">00</strong> <span>Hours</span></span>
@@ -201,7 +233,7 @@
             </div>
 
             <div class="join-wrap">
-              <p class="launch-note"><strong>Invite-only at Tec de Monterrey.</strong> Get first access to weekly plans.</p>
+              <p class="launch-note"><strong>Verified students at Tec and in Chicago, starting with IIT, get first access to weekly plans.</strong></p>
               <form class="join" novalidate>
                 <label class="sr-only" for="hero-email">Student email</label>
                 <div class="join-row">
@@ -212,7 +244,7 @@
                 <p class="join-status" role="status" aria-live="polite"></p>
               </form>
               <p class="join-done" hidden><span class="tick"><svg class="i"><use href="#i-check"/></svg></span> <span data-done-text>You're on the list. We'll be in touch.</span></p>
-              <p class="notice">Use your school email (like you@tec.mx) to keep your place when you get the app.</p>
+              <p class="notice">Use your school email (like you@tec.mx or you@hawk.illinoistech.edu) to keep your place when you get the app.</p>
               <!-- Short privacy notice (aviso de privacidad simplificado) -->
               <p class="notice">We only use your email for the waitlist. <a href="waitlist-privacy.html">Privacy notice</a></p>
             </div>
@@ -234,7 +266,7 @@
             <header class="person p-eg">
               <span class="av av-xl p-eg">EG</span>
               <span class="chip">Wants to play</span>
-              <div class="person-name"><h3>Emilio</h3><p>Freshman, loves to play</p></div>
+              <div class="person-name"><h3>Emilio</h3><p>A student at Tec, loves to play</p></div>
             </header>
             <ol class="timeline">
               <li><time>4:50 PM</time><p>Walks past a pickup game and slows down to watch.</p></li>
@@ -438,11 +470,11 @@
               <span class="pin" data-sport="volleyball" style="left:88%;top:30%"><span class="pin-soon">Soon</span><span class="pin-body"><span>🏐</span></span><span class="pin-crew"><i class="p-sl"></i><i class="p-nc"></i></span></span>
               <span class="pin" data-sport="soccer" style="left:86%;top:86%"><span class="pin-body"><span>⚽</span></span><span class="pin-crew"><i class="p-dm"></i><i class="p-jp"></i><i class="p-bo"></i></span></span>
               <span class="pin" data-sport="padel" style="left:11%;top:80%"><span class="pin-body"><span>🏓</span></span><span class="pin-crew"><i class="p-sr"></i><i class="p-nc"></i></span></span>
-              <span data-esports class="pin" data-sport="valorant" style="left:52%;top:13%"><span class="pin-body"><span>🎯</span></span><span class="pin-crew"><i class="p-mc"></i><i class="p-jp"></i><i class="p-sl"></i></span></span>
+              <span class="pin" data-sport="valorant" style="left:52%;top:13%"><span class="pin-body"><span>🎯</span></span><span class="pin-crew"><i class="p-mc"></i><i class="p-jp"></i><i class="p-sl"></i></span></span>
               <span class="pin pin-main" data-sport="basketball"><span class="pin-body"><span>🏀</span></span></span>
             </div>
             <p class="map-count glass" aria-hidden="true">
-              <span class="dots"><i data-sport="basketball"></i><i data-sport="tennis"></i><i data-sport="soccer"></i><i data-sport="volleyball"></i><i data-sport="padel"></i><i data-esports data-sport="valorant"></i></span>
+              <span class="dots"><i data-sport="basketball"></i><i data-sport="tennis"></i><i data-sport="soccer"></i><i data-sport="volleyball"></i><i data-sport="padel"></i><i data-sport="valorant"></i></span>
               <span data-count>5 plans nearby</span>
             </p>
             <!-- Decorative. The two buttons work with a mouse or a tap; the steps on the left do the same for everyone. -->
@@ -515,9 +547,13 @@
             <summary>Why not just use a group chat?<span class="faq-icon"><svg class="i"><use href="#i-plus"/></svg></span></summary>
             <p>Group chats only reach people you already know. Emilio isn't in Ricardo's.</p>
           </details>
-          <details data-esports>
+          <details>
+            <summary>Isn't this just Discord?<span class="faq-icon"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+            <p>Discord is where a squad talks once it knows each other. A big server is hard to break into, and it's one school at a time. masUNO shows the open spots across schools, to verified students only. We post plans in your club's Discord instead of starting another server.</p>
+          </details>
+          <details>
             <summary>What can I find on masUNO?<span class="faq-icon"><svg class="i"><use href="#i-plus"/></svg></span></summary>
-            <p>Pickup sports like basketball, soccer and padel, and esports nights for Valorant, CS:GO and League of Legends. More kinds of plans are on the way.</p>
+            <p>Pickup sports like basketball, soccer and padel, plus esports nights for Valorant, Fortnite, Mario Kart and more. During finals, we're leading with esports nights, a break from studying. Pickup sports stay on the map too.</p>
           </details>
           <details>
             <summary>Do I need to be good?<span class="faq-icon"><svg class="i"><use href="#i-plus"/></svg></span></summary>
@@ -556,7 +592,7 @@
           <p class="lede">Be the first to find it.</p>
 
           <div class="join-wrap">
-            <p class="launch-note"><strong>Invite-only launch at Tec de Monterrey.</strong> Join the waitlist for first access to masUNO and our first weekly plans.</p>
+            <p class="launch-note"><strong>Invite-only launch at Tec de Monterrey and in Chicago, starting with IIT.</strong> Join the waitlist for first access to masUNO and our first weekly plans.</p>
             <form class="join" novalidate>
               <label class="sr-only" for="cta-email">Student email</label>
               <div class="join-row">
@@ -567,7 +603,7 @@
               <p class="join-status" role="status" aria-live="polite"></p>
             </form>
             <p class="join-done" hidden><span class="tick"><svg class="i"><use href="#i-check"/></svg></span> <span data-done-text>You're on the list. We'll be in touch.</span></p>
-            <p class="notice">Use your school email (like you@tec.mx) to keep your place when you get the app.</p>
+            <p class="notice">Use your school email (like you@tec.mx or you@hawk.illinoistech.edu) to keep your place when you get the app.</p>
             <!-- Short privacy notice (aviso de privacidad simplificado) -->
             <p class="notice">We only use your email for the waitlist. <a href="waitlist-privacy.html">Privacy notice</a></p>
           </div>
@@ -614,6 +650,7 @@
             <option>Illinois Tech (IIT)</option>
             <option>UIC</option>
             <option>Princeton</option>
+            <option value="depaul">DePaul</option>
             <option value="other">Somewhere else</option>
           </select>
         </div>

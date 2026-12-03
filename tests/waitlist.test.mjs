@@ -67,7 +67,7 @@ function response(json) {
   return { ok: true, json: async () => json };
 }
 
-function setup() {
+function setup({ search = "" } = {}) {
   const requests = [];
   const documentListeners = {};
   const joinForms = [0, 1].map(() => {
@@ -167,7 +167,7 @@ function setup() {
       el.textContent = (messages[key] || key).replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? "");
     },
     window: {
-      location: { href: "https://example.test/", search: "" },
+      location: { href: `https://example.test/${search}`, search },
       masUNOI18n: { translate: (text) => text },
     },
     document,
@@ -301,4 +301,31 @@ test("a non-school email keeps the success copy and adds the school-email hint",
   assert.equal(fresh.state.title.textContent, "You're in · #5 on the list");
   const dup = await join({ ok: true, duplicate: true, status: "not_school", referralCode: "R" });
   assert.equal(dup.signup.doneText.textContent, "Duplicate, use a school email");
+});
+
+async function sourceFor(search) {
+  const state = setup({ search });
+  const signup = state.joinForms[0];
+  signup.form.elements.email.value = "person@example.com";
+  const pending = signup.form.dispatch("submit");
+  const sent = Object.fromEntries(state.requests[0].options.body).source;
+  state.requests[0].resolve(response({ ok: true, position: 1, token: "t", referralCode: "R" }));
+  await pending;
+  return sent;
+}
+
+test("a community's tagged link is saved as the source", async () => {
+  assert.equal(await sourceFor("?ref=iit-esports"), "iit-esports");
+  assert.equal(await sourceFor(`?ref=${"a".repeat(32)}`), "a".repeat(32));
+});
+
+test("a personal invite code is kept as the source, so Referred by still works", async () => {
+  assert.equal(await sourceFor("?ref=ABCD2345"), "ABCD2345");
+});
+
+test("any other ref is ignored", async () => {
+  for (const ref of ["IIT-Esports", "club fair", "a".repeat(33), "%3Dcmd", "iit_esports"]) {
+    assert.equal(await sourceFor(`?ref=${ref}`), "direct");
+  }
+  assert.equal(await sourceFor("?ref=Bad%20Tag&utm_source=flyer"), "flyer");
 });
