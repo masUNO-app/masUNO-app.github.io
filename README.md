@@ -10,6 +10,7 @@ index.html          page content
 privacy.html        app privacy and terms, linked from the app, App Store Connect and the footer
 waitlist-privacy.html  waitlist privacy notice, linked under each form and in the footer
 support.html        support page (the App Store Connect Support URL), linked in the footer
+whats-new.html      "What's new": what changed in each app release, newest first, linked in the footer
 i18n.js             Spanish translations, browser-language detection and the language toggle
 styles.css          tokens from the app's design language (v2.0: sport and esports colors, courts, Liquid Glass) and all animations
 script.js           interactions, the launch countdown (LAUNCH_AT) and the waitlist (set WAITLIST_ENDPOINT here)
