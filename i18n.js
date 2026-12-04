@@ -448,6 +448,7 @@ const ES = {
   "What's new": "Novedades",
   "Everything new in the masUNO app, newest first.": "Todo lo nuevo en la app de masUNO, empezando por lo más reciente.",
   "Coming soon": "Muy pronto",
+  "Current version": "Versión actual",
   "Esports plans, a new campus, and props after you play.": "Planes de esports, un nuevo campus y props después de jugar.",
   "Esports join sports": "Los esports se suman a los deportes",
   "Esports plans now sit next to sports: Valorant, CS:GO, Rocket League, Fortnite, Super Smash Bros., Overwatch, GTA 6 and more. When you get started, you pick your sports and your esports separately.": "Los planes de esports ahora están junto a los deportes: Valorant, CS:GO, Rocket League, Fortnite, Super Smash Bros., Overwatch, GTA 6 y más. Al empezar, eliges tus deportes y tus esports por separado.",
