@@ -91,7 +91,7 @@ The **Get early access as a host** button in the "I need players" tab jumps to t
 
 **Turning the sync on:**
 
-1. In the Apps Script editor: **Project Settings → Script Properties**, add `WAITLIST_SYNC_SECRET` (the same random 32+ character secret that's in Supabase Vault as `waitlist_sync_secret`), `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Never put the secret in the Sheet or in this repo.
+1. In the Apps Script editor: **Project Settings → Script Properties**, add `WAITLIST_SYNC_SECRET` (the same random 32+ character secret that's in Supabase Vault as `waitlist_sync_secret`), `SUPABASE_URL` and `SUPABASE_ANON_KEY` (the project's **publishable** key, `sb_publishable_…` from Supabase → Settings → API Keys; the legacy anon JWT stops working at the end of 2026). Never put the secret in the Sheet or in this repo.
 2. Run `checkSync()` from the editor. It checks for missing properties, a secret shorter than 32 characters, or a rejected secret without creating a test signup. The report includes only configuration names, the public project URL, and trigger status. Confirm this is the production project for the live website.
 3. Run `setupSync()` once and approve its permissions. It validates the configuration, adds the headers, installs the hourly `reconcile` trigger idempotently, and reconciles existing rows. A failed initial reconciliation can be retried by running `reconcile()`. `setup()` and `installSyncTrigger()` remain available separately.
 4. Redeploy with **Deploy → Manage deployments → Edit → Version: New version → Deploy**. Don't make a new deployment: Supabase's Vault keeps this `/exec` URL as `waitlist_sync_url`, so it has to stay the same.

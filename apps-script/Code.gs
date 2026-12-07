@@ -18,7 +18,8 @@
  * Setup (about 20 minutes, full steps in README.md):
  *   1. Create a Google Sheet, then Extensions → Apps Script. Paste this file in.
  *   2. Project Settings → Script Properties: add WAITLIST_SYNC_SECRET, SUPABASE_URL and
- *      SUPABASE_ANON_KEY (leave them out to run Sheet-only).
+ *      SUPABASE_ANON_KEY, the project's publishable key (sb_publishable_…), not the legacy anon JWT
+ *      (leave them out to run Sheet-only).
  *   3. Run setupSync() once from the editor and approve the permissions.
  *      It checks credentials without a signup, adds headers, installs the hourly trigger and backfills.
  *   4. Run checkSync() any time to diagnose configuration without exposing secrets.
@@ -273,12 +274,14 @@ function syncConfig_() {
 
 // Calls a Supabase function. Returns the parsed JSON, or null on any failure. Apps Script can't set a
 // timeout on a fetch, so the call is made outside the lock and a failure only costs the app status.
+// The key goes on `apikey` only: Supabase's publishable keys (sb_publishable_…) aren't JWTs and are
+// refused on `Authorization: Bearer`. The legacy anon JWT also works this way until it's retired.
 function callSupabase_(cfg, fn, body) {
   try {
     const res = UrlFetchApp.fetch(cfg.url + "/rest/v1/rpc/" + fn, {
       method: "post",
       contentType: "application/json",
-      headers: { apikey: cfg.key, Authorization: "Bearer " + cfg.key },
+      headers: { apikey: cfg.key },
       payload: JSON.stringify(body),
       muteHttpExceptions: true,
     });
