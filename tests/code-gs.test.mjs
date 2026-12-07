@@ -274,3 +274,18 @@ test("setup does not install triggers or touch the Sheet with invalid credential
   gs.installSyncTrigger = () => assert.fail("must not install trigger");
   assert.throws(() => gs.setupSync(), /bad_secret/);
 });
+
+test("Supabase calls send the key on apikey only, never as a Bearer token", () => {
+  const gs = load({ WAITLIST_SYNC_SECRET: "x".repeat(32), SUPABASE_URL: "https://ref.supabase.co/", SUPABASE_ANON_KEY: "sb_publishable_test" });
+  const requests = [];
+  gs.UrlFetchApp = {
+    fetch: (url, options) => {
+      requests.push({ url, options });
+      return { getResponseCode: () => 200, getContentText: () => '{"ok":true}' };
+    },
+  };
+  assert.deepEqual(JSON.parse(JSON.stringify(gs.callSupabase_(gs.syncConfig_(), "waitlist_export", { p_secret: "s" }))), { ok: true });
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].url, "https://ref.supabase.co/rest/v1/rpc/waitlist_export");
+  assert.deepEqual(JSON.parse(JSON.stringify(requests[0].options.headers)), { apikey: "sb_publishable_test" });
+});
