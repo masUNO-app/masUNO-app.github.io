@@ -73,7 +73,7 @@ function flash(el, name, ms) {
 }
 
 // ---------- Launch countdown ----------
-// Open access (no invite needed): 5 PM in Chicago on Dec 15 (CST, UTC-6). 1.0 ships earlier, still invite-only. The date shown to visitors is in index.html.
+// Open access (no invite needed): 5 PM in Chicago on Dec 15 (CST, UTC-6). 1.0 is live, still invite-only. The date shown to visitors is in index.html.
 const LAUNCH_AT = Date.parse("2026-12-15T17:00:00-06:00");
 const countdown = document.querySelector("[data-countdown]");
 if (countdown) {
