@@ -106,7 +106,7 @@
     <div class="nav-inner glass">
       <a href="#" class="wordmark" aria-label="masUNO"><img class="wordmark-icon" src="assets/icons/icon-96.png" alt="" width="32" height="32">masUNO</a>
       <nav class="nav-links" aria-label="Sections">
-        <a href="#release">New in 1.1</a>
+        <a href="#story">Why</a>
         <a href="#how">How it works</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -115,7 +115,7 @@
           <button type="button" data-language="en" aria-pressed="true">EN</button>
           <button type="button" data-language="es" aria-pressed="false">ES</button>
         </div>
-        <a href="#join" class="btn btn-sm glass nav-cta">Join the waitlist</a>
+        <a href="#join" class="btn btn-sm glass nav-cta">Get early access</a>
       </div>
     </div>
   </header>
@@ -214,26 +214,37 @@
               <span class="h1-from"><span class="strike">&ldquo;Can I join?&rdquo;</span> becomes</span>
               <span class="h1-to">&ldquo;We're looking for you.&rdquo;</span>
             </h1>
-            <p class="lede">Find pickup sports on the map and esports lobbies online. Join a plan that needs one more.</p>
+            <p class="lede">Find plans that need one more. Join and show up expected.</p>
             <div class="get-app">
               <a class="btn glass glass--primary" href="https://apps.apple.com/us/app/m%C3%A1suno/id6828191276" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span>Get masUNO 1.1</span></a>
               <p class="get-app-note"><strong>Out now on the App Store.</strong> Free on iPhone.</p>
             </div>
           </div>
           <div class="hero-side">
+            <!-- Countdown to open access (no invite needed). script.js fills in the numbers (LAUNCH_AT) and hides this block once launch passes. -->
+            <div class="countdown" data-countdown>
+              <p class="countdown-label"><svg class="i"><use href="#i-clock"/></svg><span>Open access · Dec 15 · 5 PM Chicago</span></p>
+              <div class="countdown-units" role="timer">
+                <span class="countdown-unit"><strong data-unit="days">00</strong> <span>Days</span></span>
+                <span class="countdown-unit"><strong data-unit="hours">00</strong> <span>Hours</span></span>
+                <span class="countdown-unit"><strong data-unit="minutes">00</strong> <span>Min</span></span>
+                <span class="countdown-unit"><strong data-unit="seconds">00</strong> <span>Sec</span></span>
+              </div>
+            </div>
+
             <div class="join-wrap">
-              <p class="launch-note"><strong>Get an invite code from a friend or join the waitlist with your school email.</strong></p>
+              <p class="launch-note"><strong>Verified students at Tec and in Chicago, starting with IIT, get first access to weekly plans.</strong></p>
               <form class="join" novalidate>
                 <label class="sr-only" for="hero-email">Student email</label>
                 <div class="join-row">
                   <input id="hero-email" name="email" type="email" autocomplete="email" placeholder="you@school.edu" required>
-                  <button type="submit" class="btn glass glass--mint">Join the waitlist</button>
+                  <button type="submit" class="btn glass glass--primary">Join the waitlist</button>
                 </div>
                 <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <p class="join-status" role="status" aria-live="polite"></p>
               </form>
               <p class="join-done" hidden><span class="tick"><svg class="i"><use href="#i-check"/></svg></span> <span data-done-text>You're on the list. We'll be in touch.</span></p>
-              <p class="notice">Use your eligible school email to keep your place when you get the app.</p>
+              <p class="notice">Use your school email (like you@tec.mx or you@hawk.illinoistech.edu) to keep your place when you get the app.</p>
               <!-- Short privacy notice (aviso de privacidad simplificado) -->
               <p class="notice">We only use your email for the waitlist. <a href="waitlist-privacy.html">Privacy notice</a></p>
             </div>

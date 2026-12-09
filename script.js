@@ -72,6 +72,35 @@ function flash(el, name, ms) {
   el[`_${name}`] = setTimeout(() => el.classList.remove(name), ms);
 }
 
+// ---------- Launch countdown ----------
+// Open access (no invite needed): 5 PM in Chicago on Dec 15 (CST, UTC-6). The date shown to visitors is in index.html.
+const LAUNCH_AT = Date.parse("2026-12-15T17:00:00-06:00");
+const countdown = document.querySelector("[data-countdown]");
+if (countdown) {
+  // Each number slides in when it changes
+  const setUnit = (name, value) => {
+    const el = countdown.querySelector(`[data-unit="${name}"]`);
+    const text = String(value).padStart(2, "0");
+    if (el.textContent === text) return;
+    el.textContent = text;
+    if (!reduceMotion) flash(el, "is-ticking", 420);
+  };
+  const tick = () => {
+    const left = LAUNCH_AT - Date.now();
+    if (left <= 0) {
+      countdown.hidden = true;
+      return;
+    }
+    const seconds = Math.ceil(left / 1000);
+    setUnit("days", Math.floor(seconds / 86400));
+    setUnit("hours", Math.floor(seconds / 3600) % 24);
+    setUnit("minutes", Math.floor(seconds / 60) % 60);
+    setUnit("seconds", seconds % 60);
+    setTimeout(tick, left % 1000 || 1000);
+  };
+  tick();
+}
+
 // ---------- Scroll reveal ----------
 const revealObserver = new IntersectionObserver(
   (entries) => entries.forEach((e) => {

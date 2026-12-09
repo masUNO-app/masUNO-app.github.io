@@ -359,7 +359,7 @@ symbol[id^="court-"] rect, symbol[id^="court-"] path, symbol[id^="court-"] circl
 .sport-chip:focus-visible, .kind-label:focus-visible { outline-offset: 4px; }
 
 .hero-card {
-  display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: center;
+  display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: end;
   background: var(--surface); border-radius: var(--r-sheet);
   padding: clamp(24px, 3.4vw, 44px);
   box-shadow: var(--shadow-float);
@@ -370,7 +370,18 @@ symbol[id^="court-"] rect, symbol[id^="court-"] path, symbol[id^="court-"] circl
 .strike { position: relative; display: inline-block; white-space: nowrap; }
 .strike::after { content: ""; position: absolute; left: -2%; right: -2%; top: 54%; height: .1em; border-radius: 9999px; background: var(--ink); transform: scaleX(0); transform-origin: left; animation: strike .6s .5s var(--ease) forwards; }
 .hero-head .lede { margin-top: 16px; max-width: 34ch; }
-.hero-side { min-width: 0; padding: clamp(18px, 2.4vw, 28px); border-radius: var(--r-card); background: var(--surface-2); }
+/* minmax(0, …) keeps a long button label (Spanish) from widening the column past the card */
+.hero-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; }
+
+/* Launch countdown */
+.countdown { display: grid; gap: 10px; }
+.countdown-label { display: inline-flex; align-items: center; gap: 7px; justify-self: start; padding: 4px 13px 4px 9px; border-radius: var(--r-pill); background: var(--mint); font-size: 14px; font-weight: 800; }
+.countdown-label .i { width: 16px; height: 16px; color: var(--primary); stroke-width: 2.6; }
+.countdown-units { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+html:not(.js) .countdown-units { display: none; }
+.countdown-unit { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 11px 4px 9px; overflow: hidden; border: 1px solid var(--hairline); border-radius: 18px; background: var(--surface-2); font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+.countdown-unit strong { display: block; font-size: clamp(26px, 2.6vw, 32px); font-weight: 900; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.countdown-unit strong.is-ticking { animation: tick .4s var(--ease); }
 
 /* App download, under the lede */
 .get-app { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 26px; }
@@ -781,6 +792,7 @@ html:not(.js) .update-step { cursor: default; pointer-events: none; }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 @keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14px); } }
 @keyframes burst { from { opacity: 1; box-shadow: 0 0 0 0 #FFFFFFE6; } to { opacity: 0; box-shadow: 0 0 0 34px #FFFFFF00; } }
+@keyframes tick { from { opacity: 0; translate: 0 40%; } }
 @keyframes nudge { 0% { box-shadow: 0 0 0 0 #12825A8C; } 100% { box-shadow: 0 0 0 18px #12825A00; } }
 @keyframes shake { 25% { transform: translateX(-5px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
 @keyframes pin-drop { from { translate: 0 -46px; opacity: 0; } }

@@ -13,7 +13,7 @@ support.html        support page (the App Store Connect Support URL), linked in 
 whats-new.html      "What's new": what changed in each app release, newest first, linked in the footer
 i18n.js             Spanish translations, browser-language detection and the language toggle
 styles.css          tokens from the app's design language (v2.0: sport and esports colors, courts, Liquid Glass) and all animations
-script.js           interactions and the waitlist (set WAITLIST_ENDPOINT here)
+script.js           interactions, the open-access countdown (LAUNCH_AT) and the waitlist (set WAITLIST_ENDPOINT here)
 apps-script/Code.gs Google Apps Script that writes signups to a Sheet
 assets/screens/     English and Spanish app screenshots for the homepage
 assets/people/      persona photos (not used by this design; people are colored initials, as in the app)
