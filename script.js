@@ -15,8 +15,8 @@ const MSG = {
   "form.timeout": "It's taking longer than expected. Check your connection and try again.",
   "done.joined": "You're on the list. We'll be in touch.",
   "done.duplicate": "You're already on the list. See you soon.",
-  "done.hint": "You're on the list. We'll be in touch. Use your school email (like you@tec.mx or you@hawk.illinoistech.edu) to keep your place when you get the app.",
-  "done.duplicateHint": "You're already on the list. See you soon. Use your school email (like you@tec.mx or you@hawk.illinoistech.edu) to keep your place when you get the app.",
+  "done.hint": "You're on the list. We'll be in touch. Use your eligible school email to keep your place when you get the app.",
+  "done.duplicateHint": "You're already on the list. See you soon. Use your eligible school email to keep your place when you get the app.",
   "done.inApp": "You're already in. Get masUNO on the App Store.",
   "done.details": "Thanks! We'll let you know when plans go live near you.",
   "dlg.title": "You're in",
@@ -27,11 +27,11 @@ const MSG = {
   "dlg.save": "Save",
   "dlg.saving": "Saving…",
   "dlg.error": "Couldn't save that. Try again, or skip. You're already on the list.",
-  "demo.count": "{n} plans nearby",
+  "demo.count": "{n} open plans nearby",
   "demo.open.spots": "Room for one more",
   "demo.open.caption": "On the map",
   "demo.full.spots": "Full",
-  "demo.full.caption": "Full plans leave the map",
+  "demo.full.caption": "Full plans stay on the map",
   "demo.drop.spots": "A spot just opened · room for 1",
   "demo.drop.caption": "Reposted to the top of the map",
   "hero.join": "Be the +1",
@@ -73,7 +73,7 @@ function flash(el, name, ms) {
 }
 
 // ---------- Launch countdown ----------
-// Open access (no invite needed): 5 PM in Chicago on Dec 15 (CST, UTC-6). 1.0 is live, still invite-only. The date shown to visitors is in index.html.
+// Open access (no invite needed): 5 PM in Chicago on Dec 15 (CST, UTC-6). The date shown to visitors is in index.html.
 const LAUNCH_AT = Date.parse("2026-12-15T17:00:00-06:00");
 const countdown = document.querySelector("[data-countdown]");
 if (countdown) {
@@ -281,8 +281,7 @@ if (finePointer && !reduceMotion) {
 }
 
 // ---------- Steps that play on their own ----------
-// Used by the two phone walkthroughs and the open-spots demo. Steps advance while `watch` is on
-// screen, with a progress bar on the current step, and stay manual once someone picks a step.
+// With a duration, steps advance while the preview is on screen until someone picks a step.
 function stepper({ steps, watch, ms, show }) {
   let index = 0;
   let timer = null;
@@ -322,7 +321,9 @@ function stepper({ steps, watch, ms, show }) {
   }
 
   steps.forEach((step, i) => step.addEventListener("click", () => take(i)));
-  new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { threshold: 0.4 }).observe(watch);
+  if (ms) {
+    new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { threshold: 0.4 }).observe(watch);
+  }
   go(0);
   return { take };
 }
@@ -349,15 +350,18 @@ tabs.forEach((tab, i) => {
   });
 });
 
-// ---------- How it works: step → phone screen ----------
-document.querySelectorAll(".walkthrough").forEach((panel) => {
+// ---------- App screenshots ----------
+document.querySelectorAll(".walkthrough, .release-grid").forEach((panel) => {
   const layers = [...panel.querySelectorAll(".layer")];
   const phone = panel.querySelector(".phone");
   stepper({
-    steps: [...panel.querySelectorAll(".wt-step")],
-    watch: phone, // a hidden tab's phone is never on screen, so only the open tab plays
-    ms: 4200,
-    show: (i) => layers.forEach((l, j) => l.classList.toggle("is-active", j === i)),
+    steps: [...panel.querySelectorAll(".wt-step, .update-step")],
+    watch: phone,
+    ms: panel.classList.contains("walkthrough") ? 4200 : undefined,
+    show: (i) => layers.forEach((layer, j) => {
+      layer.classList.toggle("is-active", j === i);
+      layer.inert = j !== i;
+    }),
   });
 
   // The phone leans a little toward the pointer
@@ -379,8 +383,6 @@ const stage = document.querySelector(".demo-stage");
 const demoSteps = [...document.querySelectorAll(".demo-step")];
 const demoCount = stage.querySelector("[data-count]");
 const pinCount = stage.querySelectorAll(".pin").length;
-const LEAVE_MS = 1100; // matches the delay before a full game leaves the map in styles.css
-let countTimer = null;
 
 const demo = stepper({
   steps: demoSteps,
@@ -391,10 +393,7 @@ const demo = stepper({
     stage.dataset.state = state;
     render(stage.querySelector("[data-spots]"), `demo.${state}.spots`);
     render(stage.querySelector("[data-caption]"), `demo.${state}.caption`);
-    // The count drops when the full game leaves the map, not before
-    clearTimeout(countTimer);
-    if (state === "full" && !reduceMotion) countTimer = setTimeout(() => render(demoCount, "demo.count", { n: pinCount - 1 }), LEAVE_MS);
-    else render(demoCount, "demo.count", { n: state === "full" ? pinCount - 1 : pinCount });
+    render(demoCount, "demo.count", { n: state === "full" ? pinCount - 1 : pinCount });
   },
 });
 

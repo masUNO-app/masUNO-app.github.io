@@ -4,14 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>masUNO — We're looking for you</title>
-  <meta name="description" content="masUNO shows you plans on campus that need one more person. Find one nearby, tap join, and show up.">
+  <meta name="description" content="Find pickup sports and online esports plans with verified students across schools. Join an open spot or host your own plan.">
   <meta name="theme-color" content="#F2F2F7">
 
-  <!-- Social preview. TODO: add assets/og-image.png (1200×630) once the screens are final -->
   <meta property="og:title" content="masUNO">
-  <meta property="og:description" content="&ldquo;Can I join?&rdquo; becomes &ldquo;We're looking for you.&rdquo; Plans that need one more, on your campus.">
+  <meta property="og:description" content="Find campus plans and online lobbies that need one more person.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:image" content="https://masuno-app.github.io/assets/icons/icon-192.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,7 +33,10 @@
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
     <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
-    <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61M2 2l20 20"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10m-7 6h4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -43,7 +45,6 @@
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
     <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
     <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
 
     <symbol id="court-basketball" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice">
@@ -214,14 +215,13 @@
               <span class="h1-to">&ldquo;We're looking for you.&rdquo;</span>
             </h1>
             <p class="lede">Find plans that need one more. Join and show up expected.</p>
-            <!-- 1.0 is live on the App Store now -->
             <div class="get-app">
-              <a class="btn glass glass--primary" href="https://apps.apple.com/us/app/m%C3%A1suno/id6828191276" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span>Get masUNO 1.0</span></a>
+              <a class="btn glass glass--primary" href="https://apps.apple.com/us/app/m%C3%A1suno/id6828191276" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span>Get masUNO 1.1</span></a>
               <p class="get-app-note"><strong>Out now on the App Store.</strong> Free on iPhone.</p>
             </div>
           </div>
           <div class="hero-side">
-            <!-- Countdown to open access (no invite needed). 1.0 is live, still invite-only. script.js fills in the numbers (LAUNCH_AT) and hides this block once launch passes. -->
+            <!-- Countdown to open access (no invite needed). script.js fills in the numbers (LAUNCH_AT) and hides this block once launch passes. -->
             <div class="countdown" data-countdown>
               <p class="countdown-label"><svg class="i"><use href="#i-clock"/></svg><span>Open access · Dec 15 · 5 PM Chicago</span></p>
               <div class="countdown-units" role="timer">
@@ -253,8 +253,53 @@
       </div>
     </section>
 
+    <!-- ============ WHAT'S NEW ============ -->
+    <section class="section" id="release" aria-labelledby="release-title">
+      <div class="wrap release-grid">
+        <div class="update-copy">
+          <h2 class="display" id="release-title">masUNO 1.1 is here</h2>
+          <ul class="group update-list">
+            <li>
+              <button type="button" class="row update-step" aria-pressed="true" aria-controls="release-preview">
+                <span class="tile" style="--tile:#74C0F5" aria-hidden="true"><svg class="i"><use href="#i-globe"/></svg></span>
+                <span class="update-text"><strong>One map for every school</strong><span>Explore and join plans open to your school. Switch to the online map to find esports lobbies by country and city.</span></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="row update-step" aria-pressed="false" aria-controls="release-preview">
+                <span class="tile" style="--tile:#E3DDFC" aria-hidden="true"><svg class="i"><use href="#i-filter"/></svg></span>
+                <span class="update-text"><strong>Only my campus</strong><span>Use “Only my campus” to see plans from your school on the in-person map and in online lobbies.</span></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="row update-step" aria-pressed="false" aria-controls="release-preview">
+                <span class="tile" style="--tile:#FFF0C4" aria-hidden="true"><svg class="i"><use href="#i-lock"/></svg></span>
+                <span class="update-text"><strong>Campus-only plans</strong><span>Hosts can let only students from their school join, in person or online. Everyone else still sees the plan, marked with the school.</span></span>
+              </button>
+            </li>
+          </ul>
+          <p><a href="whats-new.html#v1-1">Read the 1.1 release notes</a></p>
+        </div>
+        <div class="phone-col">
+          <figure class="phone" id="release-preview">
+            <div class="screen">
+              <div class="layer is-active">
+                <img src="assets/screens/en/online-map.jpg" data-src-es="assets/screens/es/online-map.jpg" width="888" height="1930" alt="Online map showing open lobby counts in the United States and Mexico">
+              </div>
+              <div class="layer" inert>
+                <img src="assets/screens/en/filter-campus.jpg" data-src-es="assets/screens/es/filter-campus.jpg" width="888" height="1930" loading="lazy" alt="Map filters with Only my campus turned on">
+              </div>
+              <div class="layer" inert>
+                <img src="assets/screens/en/detail-campus-only.jpg" data-src-es="assets/screens/es/detail-campus-only.jpg" width="888" height="1930" loading="lazy" alt="Online plan details with a label restricting joining to Illinois Tech students">
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ STORY ============ -->
-    <section class="section" id="story">
+    <section class="section section-tight" id="story">
       <div class="wrap">
         <div class="section-head center reveal">
           <p class="kicker">Same campus. Same afternoon.</p>
@@ -364,7 +409,7 @@
             <ol class="wt-steps">
               <li><button type="button" class="wt-step" aria-pressed="true">
                 <span class="num">1</span>
-                <span class="wt-text"><strong>See open spots nearby</strong><span>Every pin is a plan with an open spot.</span></span>
+                <span class="wt-text"><strong>See open spots nearby</strong><span>Tap a pin to see the plan and whether you can join.</span></span>
               </button></li>
               <li><button type="button" class="wt-step" aria-pressed="false">
                 <span class="num">2</span>
@@ -372,7 +417,7 @@
               </button></li>
               <li><button type="button" class="wt-step" aria-pressed="false">
                 <span class="num">3</span>
-                <span class="wt-text"><strong>Show up expected</strong><span>Details, a group chat and a reminder.</span></span>
+                <span class="wt-text"><strong>Show up expected</strong><span>Get the details, a group chat and an optional reminder.</span></span>
               </button></li>
             </ol>
             <p class="wt-hint">Tap a step, the screen follows</p>
@@ -380,25 +425,21 @@
           <div class="phone-col">
             <figure class="phone">
               <div class="screen">
-                <!-- PLACEHOLDER: Figma/Xcode screens for the player flow, one layer per step -->
                 <div class="layer is-active">
-                  <div class="placeholder"><span class="ph-icon"><svg class="i"><use href="#i-image"/></svg></span><strong>Map (home)</strong><span>App screenshot goes here</span><code>assets/screens/en/popup.jpg</code></div>
-                  <img src="assets/screens/en/popup.jpg" data-src-es="assets/screens/es/popup.jpg" width="888" height="1930" alt="A plan popup on the map: Pickup after class, room for 4 more, with Details and Count me in" onerror="this.remove()">
+                  <img src="assets/screens/en/popup.jpg" data-src-es="assets/screens/es/popup.jpg" width="888" height="1930" loading="lazy" alt="A plan popup on the map: Pickup after class, room for 4 more, with Details and Count me in">
                 </div>
-                <div class="layer">
-                  <div class="placeholder"><span class="ph-icon"><svg class="i"><use href="#i-image"/></svg></span><strong>Plan details</strong><span>App screenshot goes here</span><code>assets/screens/en/detail-open.jpg</code></div>
-                  <img src="assets/screens/en/detail-open.jpg" data-src-es="assets/screens/es/detail-open.jpg" width="888" height="1930" alt="Plan details on a basketball court: who's going, the open spots, the host's note and Count me in" onerror="this.remove()">
+                <div class="layer" inert>
+                  <img src="assets/screens/en/detail-open.jpg" data-src-es="assets/screens/es/detail-open.jpg" width="888" height="1930" loading="lazy" alt="Plan details on a basketball court: who's going, the open spots, the host's note and Count me in">
                 </div>
-                <div class="layer">
-                  <div class="placeholder"><span class="ph-icon"><svg class="i"><use href="#i-image"/></svg></span><strong>You're in</strong><span>App screenshot goes here</span><code>assets/screens/en/detail-in.jpg</code></div>
-                  <img src="assets/screens/en/detail-in.jpg" data-src-es="assets/screens/es/detail-in.jpg" width="888" height="1930" alt="You're in! on a volleyball plan, with Open group chat and Invite a friend" onerror="this.remove()">
+                <div class="layer" inert>
+                  <img src="assets/screens/en/detail-in.jpg" data-src-es="assets/screens/es/detail-in.jpg" width="888" height="1930" loading="lazy" alt="You're in! on a volleyball plan, with Open group chat and Invite a friend">
                 </div>
               </div>
             </figure>
           </div>
         </div>
 
-        <!-- Host flow: a soccer game -->
+        <!-- Host flow -->
         <div class="panel walkthrough" role="tabpanel" id="panel-host" aria-labelledby="tab-host" data-sport="soccer" hidden>
           <div class="wt-col">
             <ol class="wt-steps">
@@ -408,33 +449,36 @@
               </button></li>
               <li><button type="button" class="wt-step" aria-pressed="false">
                 <span class="num">2</span>
-                <span class="wt-text"><strong>Manage it in one place</strong><span>See who's coming and chat with the group.</span></span>
+                <span class="wt-text"><strong>Choose who can join</strong><span>Set a plan so only students from your school can join.</span></span>
               </button></li>
               <li><button type="button" class="wt-step" aria-pressed="false">
                 <span class="num">3</span>
+                <span class="wt-text"><strong>Manage it in one place</strong><span>See who's coming and chat with the group.</span></span>
+              </button></li>
+              <li><button type="button" class="wt-step" aria-pressed="false">
+                <span class="num">4</span>
                 <span class="wt-text"><strong>No-show? Refill it before it starts</strong><span>When someone drops out, masUNO bumps your plan back to the top of the map so the spot fills.</span></span>
               </button></li>
             </ol>
             <div class="host-cta">
-              <p><span>Making plans?</span> Help us host one of the first masUNO plans. Founding hosts get priority onboarding.</p>
+              <p><span>Making plans?</span> Join the waitlist for help getting your first plan started.</p>
               <a href="#join" class="btn glass glass--mint" data-role="host">Get early access as a host</a>
             </div>
           </div>
           <div class="phone-col">
             <figure class="phone">
               <div class="screen">
-                <!-- PLACEHOLDER: Figma/Xcode screens for the host flow, one layer per step -->
                 <div class="layer is-active">
-                  <div class="placeholder"><span class="ph-icon"><svg class="i"><use href="#i-image"/></svg></span><strong>Make a plan</strong><span>App screenshot goes here</span><code>assets/screens/en/add-filled.jpg</code></div>
-                  <img src="assets/screens/en/add-filled.jpg" data-src-es="assets/screens/es/add-filled.jpg" width="888" height="1930" alt="Make a plan form filled in for pickup basketball" onerror="this.remove()">
+                  <img src="assets/screens/en/add-filled.jpg" data-src-es="assets/screens/es/add-filled.jpg" width="888" height="1930" loading="lazy" alt="Make a plan form filled in for pickup basketball">
                 </div>
-                <div class="layer">
-                  <div class="placeholder"><span class="ph-icon"><svg class="i"><use href="#i-image"/></svg></span><strong>Group chat</strong><span>App screenshot goes here</span><code>assets/screens/en/chat.jpg</code></div>
-                  <img src="assets/screens/en/chat.jpg" data-src-es="assets/screens/es/chat.jpg" width="888" height="1930" alt="A plan's group chat with the meet-up spot pinned at the top" onerror="this.remove()">
+                <div class="layer" inert>
+                  <img src="assets/screens/en/add-campus-only.jpg" data-src-es="assets/screens/es/add-campus-only.jpg" width="888" height="1930" loading="lazy" alt="Make a plan form with Only Tec students turned on">
                 </div>
-                <div class="layer">
-                  <div class="placeholder"><span class="ph-icon"><svg class="i"><use href="#i-image"/></svg></span><strong>Auto-repost</strong><span>App screenshot goes here</span><code>assets/screens/en/repost.jpg</code></div>
-                  <img src="assets/screens/en/repost.jpg" data-src-es="assets/screens/es/repost.jpg" width="888" height="1930" alt="A reposted soccer plan on the map: A spot just opened, room for 6, with Count me in" onerror="this.remove()">
+                <div class="layer" inert>
+                  <img src="assets/screens/en/chat.jpg" data-src-es="assets/screens/es/chat.jpg" width="888" height="1930" loading="lazy" alt="A plan's group chat with the meet-up spot pinned at the top">
+                </div>
+                <div class="layer" inert>
+                  <img src="assets/screens/en/repost.jpg" data-src-es="assets/screens/es/repost.jpg" width="888" height="1930" loading="lazy" alt="A reposted soccer plan on the map: A spot just opened, room for 6, with Count me in">
                 </div>
               </div>
             </figure>
@@ -445,16 +489,16 @@
         <div class="demo how-demo">
           <div class="demo-copy reveal">
             <p class="kicker">Open spots</p>
-            <h2 class="display">The map only shows plans you can join</h2>
-            <p class="body-lg">No showing up to find it's already full.</p>
+            <h2 class="display">See when a spot opens</h2>
+            <p class="body-lg">Full plans stay visible. If someone drops out, the open spot can go back to the top of the map.</p>
             <div class="demo-steps" data-sport="basketball">
               <button type="button" class="demo-step" data-state="open" aria-pressed="true">
                 <span class="tile" style="--tile:#DDF1E8"><svg class="i"><use href="#i-bookmark"/></svg></span>
                 <span class="demo-text"><strong>Plan is open</strong><span>Join or save it</span></span>
               </button>
               <button type="button" class="demo-step" data-state="full" aria-pressed="false">
-                <span class="tile" style="--tile:#E3DDFC"><svg class="i"><use href="#i-eyeoff"/></svg></span>
-                <span class="demo-text"><strong>Plan fills up</strong><span>It quietly leaves the map</span></span>
+                <span class="tile" style="--tile:#E3DDFC"><svg class="i"><use href="#i-full"/></svg></span>
+                <span class="demo-text"><strong>Plan fills up</strong><span>Its pin stays on the map in gray</span></span>
               </button>
               <button type="button" class="demo-step" data-state="drop" aria-pressed="false">
                 <span class="tile" style="--tile:#FFE3CC"><svg class="i"><use href="#i-repeat"/></svg></span>
@@ -470,12 +514,11 @@
               <span class="pin" data-sport="volleyball" style="left:88%;top:30%"><span class="pin-soon">Soon</span><span class="pin-body"><span>🏐</span></span><span class="pin-crew"><i class="p-sl"></i><i class="p-nc"></i></span></span>
               <span class="pin" data-sport="soccer" style="left:86%;top:86%"><span class="pin-body"><span>⚽</span></span><span class="pin-crew"><i class="p-dm"></i><i class="p-jp"></i><i class="p-bo"></i></span></span>
               <span class="pin" data-sport="padel" style="left:11%;top:80%"><span class="pin-body"><span>🏓</span></span><span class="pin-crew"><i class="p-sr"></i><i class="p-nc"></i></span></span>
-              <span class="pin" data-sport="valorant" style="left:52%;top:13%"><span class="pin-body"><span>🎯</span></span><span class="pin-crew"><i class="p-mc"></i><i class="p-jp"></i><i class="p-sl"></i></span></span>
               <span class="pin pin-main" data-sport="basketball"><span class="pin-body"><span>🏀</span></span></span>
             </div>
             <p class="map-count glass" aria-hidden="true">
-              <span class="dots"><i data-sport="basketball"></i><i data-sport="tennis"></i><i data-sport="soccer"></i><i data-sport="volleyball"></i><i data-sport="padel"></i><i data-sport="valorant"></i></span>
-              <span data-count>5 plans nearby</span>
+              <span class="dots"><i data-sport="basketball"></i><i data-sport="tennis"></i><i data-sport="soccer"></i><i data-sport="volleyball"></i><i data-sport="padel"></i></span>
+              <span data-count>5 open plans nearby</span>
             </p>
             <!-- Decorative. The two buttons work with a mouse or a tap; the steps on the left do the same for everyone. -->
             <article class="popup demo-popup" data-sport="basketball" aria-hidden="true">
@@ -553,7 +596,11 @@
           </details>
           <details>
             <summary>What can I find on masUNO?<span class="faq-icon"><svg class="i"><use href="#i-plus"/></svg></span></summary>
-            <p>Pickup sports like basketball, soccer and padel, plus esports nights for Valorant, Fortnite, Mario Kart and more. During finals, we're leading with esports nights, a break from studying. Pickup sports stay on the map too.</p>
+            <p>Find pickup sports like basketball, soccer and padel on the in-person map. Tap the globe to find online lobbies for Valorant, Fortnite, Mario Kart and more.</p>
+          </details>
+          <details>
+            <summary>Can I sign up if my school is new to masUNO?<span class="faq-icon"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+            <p><span>Sign up with an eligible .edu or .edu.mx email, even if your school wasn’t listed before. Already supported school emails, like @tec.mx, still work.</span> <span>Get an invite code from a friend or join the waitlist with your school email.</span></p>
           </details>
           <details>
             <summary>Do I need to be good?<span class="faq-icon"><svg class="i"><use href="#i-plus"/></svg></span></summary>
@@ -592,7 +639,7 @@
           <p class="lede">Be the first to find it.</p>
 
           <div class="join-wrap">
-            <p class="launch-note"><strong>Invite-only launch at Tec de Monterrey and in Chicago, starting with IIT.</strong> Join the waitlist for first access to masUNO and our first weekly plans.</p>
+            <p class="launch-note"><strong>Get an invite code from a friend or join the waitlist with your school email.</strong></p>
             <form class="join" novalidate>
               <label class="sr-only" for="cta-email">Student email</label>
               <div class="join-row">
@@ -603,7 +650,7 @@
               <p class="join-status" role="status" aria-live="polite"></p>
             </form>
             <p class="join-done" hidden><span class="tick"><svg class="i"><use href="#i-check"/></svg></span> <span data-done-text>You're on the list. We'll be in touch.</span></p>
-            <p class="notice">Use your school email (like you@tec.mx or you@hawk.illinoistech.edu) to keep your place when you get the app.</p>
+            <p class="notice">Use your eligible school email to keep your place when you get the app.</p>
             <!-- Short privacy notice (aviso de privacidad simplificado) -->
             <p class="notice">We only use your email for the waitlist. <a href="waitlist-privacy.html">Privacy notice</a></p>
           </div>
@@ -645,7 +692,6 @@
           <label for="campus">Campus <span class="optional">Optional</span></label>
           <select id="campus" name="campus">
             <option value="">Choose your campus</option>
-            <!-- TODO: update once the launch campus is decided -->
             <option>Tec de Monterrey</option>
             <option>Illinois Tech (IIT)</option>
             <option>UIC</option>

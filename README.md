@@ -15,42 +15,30 @@ i18n.js             Spanish translations, browser-language detection and the lan
 styles.css          tokens from the app's design language (v2.0: sport and esports colors, courts, Liquid Glass) and all animations
 script.js           interactions, the open-access countdown (LAUNCH_AT) and the waitlist (set WAITLIST_ENDPOINT here)
 apps-script/Code.gs Google Apps Script that writes signups to a Sheet
-assets/screens/     app screenshots used on the page (only files index.html references)
+assets/screens/     English and Spanish app screenshots for the homepage
 assets/people/      persona photos (not used by this design; people are colored initials, as in the app)
 ```
 
 ## 1. Screenshots and photos
 
-The page loads each image from a fixed file path. Until a file exists, its spot shows a placeholder with that path (persona photos show initials). Saving a file at the path replaces the placeholder automatically, and you don't need to edit any HTML.
+The 1.1 screenshots use the app’s seeded fixtures on an iPhone 18 Pro simulator running iOS 27.2. The website uses 888 px-wide JPEGs in `assets/screens/en/` and `assets/screens/es/`. The language switcher selects the matching image and alt text. Replace both files together when updating a screenshot.
 
-**Screenshots.** App screenshots from the 1.0 build with plans copy (iPhone 18 Pro, from the `ios` repo's `scripts/screenshots.sh`), scaled to 888 px wide as JPEGs. Each step has an English file in `assets/screens/en/` and a Spanish one in `assets/screens/es/`; `i18n.js` swaps to the Spanish file (`data-src-es`) when the page is in Spanish. To update one, overwrite both files under the same name.
+The page draws the existing Apple Design Resources iPhone frame over each image. Capture the app screen without an added device frame at 1206 × 2622 and resize proportionally.
 
-The phone around them is Apple's iPhone 18 Pro frame from Apple Design Resources (Product Bezels), at `assets/frames/iphone-18-pro.png`, scaled to 900 px wide. `styles.css` places the screenshot in the frame's 1206 × 2622 screen window, and the frame, Dynamic Island included, lies on top. Use it unaltered, per Apple's license.
-
-| File | What it shows | Used in |
+| File | Seeded screen | Used in |
 |---|---|---|
-| `assets/screens/{en,es}/popup.jpg` | A plan popup on the map (`-screen popup`) | "I want to play" step 1 |
-| `assets/screens/{en,es}/detail-open.jpg` | Plan details with the court, who's going and Count me in | "I want to play" step 2 |
-| `assets/screens/{en,es}/detail-in.jpg` | You're in! with Open group chat | "I want to play" step 3 |
-| `assets/screens/{en,es}/add-filled.jpg` | Make a plan form, filled in (`-screen add-filled`) | "I need players" step 1 |
-| `assets/screens/{en,es}/chat.jpg` | Group chat with the pinned meet-up card | "I need players" step 2 |
-| `assets/screens/{en,es}/repost.jpg` | A reposted plan's popup on the map, "A spot just opened" (`-screen popup-bumped`, taken separately: `screenshots.sh` doesn't include it) | "I need players" step 3 |
+| `online-map.jpg` | `online` | Release preview: country bubbles and joinable lobby counts |
+| `filter-campus.jpg` | `filter-campus` | Release preview: Only my campus |
+| `detail-campus-only.jpg` | `detail-campus-only` | Release preview: an Illinois Tech-only online plan |
+| `popup.jpg` | `popup` | Player walkthrough: map popup |
+| `detail-open.jpg` | `detail-open` | Player walkthrough: open plan |
+| `detail-in.jpg` | `detail-in` | Player walkthrough: joined plan |
+| `add-filled.jpg` | `add-filled` | Host walkthrough: filled form |
+| `add-campus-only.jpg` | `add-campus-only` | Host walkthrough: school-only switch |
+| `chat.jpg` | `chat` | Host walkthrough: group chat |
+| `repost.jpg` | `popup-bumped` | Host walkthrough: a spot just opened |
 
-People on the page are colored initials (EG, RT and so on), the same as in the app, so `assets/people/` isn't loaded by this design.
-
-**Still missing:**
-
-| File | What it shows | Used in |
-|---|---|---|
-| `assets/og-image.png` | 1200×630 link preview | Social sharing |
-| `favicon.png` + `apple-touch-icon.png` | The masUNO app icon (once we have one), 32×32 and 180×180 | Browser tab and iPhone home screen. Replace the favicon `TODO` comment in the `<head>` of `index.html`, `privacy.html` and `waitlist-privacy.html` with the links it shows |
-
-Export screens at full iPhone resolution (1206×2622 from the iPhone 18 Pro simulator, or a Figma iPhone frame at 3x). Export the screen only, without a device frame, because the page draws its own navy phone frame.
-
-- **Xcode:** run the app in the simulator, then press Cmd+S.
-- **Figma:** select the frame, then Export → PNG at 3x.
-
-Only commit the screenshots the page uses. Keep spare or work-in-progress exports outside the repo.
+Use the iOS Debug simulator build and the capture setup from the iOS repo’s `scripts/screenshots.sh`. Use the screen names above with `-esports YES -liveAuth NO -mockLocation YES -appearance light -screenshots YES -appLanguage system`. Set AppleLanguages and AppleLocale to English (`en`, `en_US`) or Mexican Spanish (`es`, `es_MX`). Only commit images referenced by the website.
 
 ## 2. The waitlist (Google Sheets)
 
@@ -87,7 +75,7 @@ The **Get early access as a host** button in the "I need players" tab jumps to t
 
 **Referral-code migration:** run `setup()` once after pasting the updated Apps Script. It adds **Referral code** and **Referred by** at the far right without moving Token. New signups receive an eight-character, non-secret unique code. If an existing email joins again, its row receives a code if it did not have one, but its private Token is never returned. Redeploy the existing web app as a new version after this change.
 
-**One waitlist with the app:** the Sheet and the app's sign-up queue (Supabase) are kept in step both ways. When someone joins with a school email from an open campus, the script also calls Supabase's `waitlist_join`, so their place carries into the app, and the answer fills five columns at the far right: **App status** (Waiting, Approved, In the app, Not a school email), **App place** (a number while waiting), **Signed up in app**, **Invited by** and **Synced at**. If the email is waiting in the app, the page shows the app's place. If it's already approved or in the app, the page says they can get in through the app. When Supabase deletes a request (the person deleted their account, or the request was rejected), the push deletes every Sheet row with that email, website answers included. Other emails stay launch-news sign-ups and see the same success message plus a school-email hint. People who sign up in the app first are added as new rows with Source `app`, no token and no referral code. Supabase pushes changes to the `/exec` URL as they happen, and an hourly `reconcile()` pulls everything, heals any gaps and retries joins that never reached Supabase (blank **Synced at**). **App place** from the live push can be a little stale until the next hourly reconcile. If Supabase is down or the properties below aren't set, the website join works exactly as before. Reconciliation releases the Sheet lock during all Supabase requests, so a slow backend does not block new website signups.
+**One waitlist with the app:** the Sheet and the app's sign-up queue (Supabase) are kept in step both ways. When someone joins with a school email eligible for app signup, the script also calls Supabase's `waitlist_join`, so their place carries into the app, and the answer fills five columns at the far right: **App status** (Waiting, Approved, In the app, Not a school email), **App place** (a number while waiting), **Signed up in app**, **Invited by** and **Synced at**. If the email is waiting in the app, the page shows the app's place. If it's already approved or in the app, the page says they can get in through the app. When Supabase deletes a request (the person deleted their account, or the request was rejected), the push deletes every Sheet row with that email, website answers included. Other emails stay launch-news sign-ups and see the same success message plus a school-email hint. People who sign up in the app first are added as new rows with Source `app`, no token and no referral code. Supabase pushes changes to the `/exec` URL as they happen, and an hourly `reconcile()` pulls everything, heals any gaps and retries joins that never reached Supabase (blank **Synced at**). **App place** from the live push can be a little stale until the next hourly reconcile. If Supabase is down or the properties below aren't set, the website join works exactly as before. Reconciliation releases the Sheet lock during all Supabase requests, so a slow backend does not block new website signups.
 
 **Turning the sync on:**
 
@@ -108,7 +96,7 @@ Don't delete or move the new columns either. To remove someone, ask Supabase's o
 
 ## 3. Publishing changes
 
-The site is served by GitHub Pages from the root of `main`. Push to `main` and the live site updates within a minute or two. Hard-refresh (Cmd+Shift+R) if you still see the old version.
+GitHub Pages publishes the root of `main` after the release PR merges. Merge the 1.1 website update when 1.1 is available on the App Store and the signup and campus-only migrations are active in production. The site uses the existing waitlist deployment, whose signup eligibility comes from Supabase.
 
 ## 4. Share the link with a `?ref=` tag
 
@@ -141,11 +129,11 @@ When someone asks to see, correct or delete their waitlist data, find their row 
 
 ## Writing copy for the page
 
-- **Plans, not games.** masUNO is broadening from pickup sports to activities in general (sports and esports today, then things like hackathons). User-facing copy says "plan" (Spanish "plan"), never "game" or "reta". Sport-specific wording is fine only where the activity is known to be a sport, like Ricardo's 3v3 in the story section. The hero covers the app's whole catalog: 5 sports and 15 esports (Valorant through Marvel Rivals), each in its own color (`--valorant`, `--gta6` and so on) and each with a line in the host's speech bubble. Esports share the screen art (`#court-screen`) and are laid out by team size (`data-team` on the chip), not per game. The activity switcher has one segment per kind (`data-kind` on each chip): only the kind on the court shows its dots, and the other folds into a "Sports" or "Esports" label, as on the app's first onboarding screen. Esports lead: the hero loads on Valorant and plays the esports before the sports. They also show as the Valorant pin on the demo map and in the esports-first copy (the "What can I find on masUNO?" and "Isn't this just Discord?" FAQs, and the hero invite that names Chicago). 1.0 ships with esports, and `privacy.html` covers them: esports interests in the profile, and esports plans played online, which are pinned at the host's campus center as "Virtual".
+- **Plans.** Use “plan” for what students join or host. The hero opens on Valorant and rotates through esports and sports using each activity’s color. The online view shows esports lobbies, and the in-person map shows plans at a place.
 - **Every year, not just freshmen.** masUNO is for students in any year. Don't describe people as freshmen or first-years, in either language.
-- **Where masUNO is opening.** Signup is opening at Tec de Monterrey and in Chicago, starting with IIT, and copy can say so. Nothing is formal with any school: don't name contacts there or say a school has partnered with, endorsed or sponsored masUNO. Don't mention prizes, member counts or waitlist numbers, and don't promise online lobbies or Chicago sign-in before 1.0 ships.
+- **School access.** Verified students can see plans across schools, with campus-only joining available to hosts. Use eligible school email, invite-code and waitlist language, and avoid implying school partnerships or endorsements.
 - **Never frame people as lonely.** Don't lead with loneliness stats or "making friends is hard." The angle is the opposite: the plan is looking for *you*, and you're the one they need.
-- **Only describe what the app does.** There's no skill-level setting, so don't mention casual vs. competitive. No-shows work like this: when someone drops out of a full plan, the app bumps the plan back to the top of the map on its own (the "Auto-repost" toggle in the Make a plan form, on by default). There's no Repost button for hosts to tap, and push notifications to nearby players or bookmarkers aren't in the first release, so don't mention pings or notifications.
+- **Only describe what the app does.** Full plans stay on the map. With auto-repost on, a full plan moves back to the top when a spot opens. The online map counts only joinable lobbies.
 - **Both sides should be visible.** Players are the main audience, but the host's problem (refilling a no-show faster than the group chat) appears in the hero, the story section, the "I need players" tab and the FAQ. Keep it there when you change things.
 
 ## Language
@@ -156,6 +144,6 @@ The English source copy stays in the HTML and in the runtime messages at the top
 
 These come from the open decisions in DESIGN.md and show up on the page:
 
-- **Campus list** in the signup popup (Tec de Monterrey, IIT, UIC, Princeton and DePaul for now). Marked with a `TODO` in `index.html`.
+- **Campus list** in the signup popup offers common choices plus Other campus. This optional answer never controls signup eligibility.
 - **Wordmark:** written as `masUNO` in the nav and footer.
 - **Example number:** "4 min walk" in the demo plan cards is illustrative. Swap in real examples from testing when available.
