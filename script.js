@@ -8,25 +8,23 @@ const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matc
 
 // Text the page changes at runtime. {n} is filled in by t().
 const MSG = {
-  "form.submit": "Join the waitlist",
+  "form.submit": "Keep me posted",
   "form.sending": "Adding you…",
   "form.invalid": "That email doesn't look right. Mind checking it?",
   "form.error": "Something went wrong on our end. Try again in a moment.",
   "form.timeout": "It's taking longer than expected. Check your connection and try again.",
-  "done.joined": "You're on the list. We'll be in touch.",
-  "done.duplicate": "You're already on the list. See you soon.",
-  "done.hint": "You're on the list. We'll be in touch. Use your eligible school email to keep your place when you get the app.",
-  "done.duplicateHint": "You're already on the list. See you soon. Use your eligible school email to keep your place when you get the app.",
-  "done.inApp": "You're already in. Get masUNO on the App Store.",
-  "done.details": "Thanks! We'll let you know when plans go live near you.",
-  "dlg.title": "You're in",
+  "done.joined": "Thanks! You'll get masUNO updates by email.",
+  "done.duplicate": "You're already getting masUNO updates.",
+  "done.hint": "Thanks! You'll get masUNO updates by email. To sign up in the app, use an eligible school email.",
+  "done.duplicateHint": "You're already getting masUNO updates. To sign up in the app, use an eligible school email.",
+  "done.inApp": "You'll get masUNO updates by email. This email can already use the app, so get masUNO on the App Store.",
+  "done.details": "Thanks for telling us more. You'll get masUNO updates by email.",
+  "dlg.title": "You'll get masUNO updates",
   "dlg.pendingTitle": "Almost there",
-  "dlg.confirming": "Confirming your registration…",
-  "dlg.position": "You're in · #{n} on the list",
-  "dlg.sharePosition": "#{n} on the list",
+  "dlg.confirming": "Adding your email…",
   "dlg.save": "Save",
   "dlg.saving": "Saving…",
-  "dlg.error": "Couldn't save that. Try again, or skip. You're already on the list.",
+  "dlg.error": "Couldn't save that. Try again, or skip. Your email is already saved.",
   "demo.count": "{n} open plans nearby",
   "demo.open.spots": "Room for one more",
   "demo.open.caption": "On the map",
@@ -37,11 +35,11 @@ const MSG = {
   "hero.join": "Be the +1",
   "hero.joined.tag": "You're in!",
   "hero.joined.status": "You're in. Show up expected.",
-  "share.message": "I'm joining masUNO to find plans on campus. Join the early-access list with my invite:",
-  "share.note": "One invite can be the start of your next plan.",
+  "share.message": "I'm using masUNO to find sports and esports plans with other students. Get the app and find a plan with me:",
+  "share.note": "One message can be the start of your next plan.",
   "share.opened": "WhatsApp opened. Choose your team or group chat.",
   "share.done": "Thanks for bringing your team.",
-  "share.copied": "Personal invite link copied. Send it to your team.",
+  "share.copied": "Your link is copied. Send it to your team.",
   "share.copyFallback": "Select and copy the link above to share it.",
 };
 const t = (key, vars = {}) => window.masUNOI18n.translate(MSG[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
@@ -72,35 +70,6 @@ function flash(el, name, ms) {
   el[`_${name}`] = setTimeout(() => el.classList.remove(name), ms);
 }
 
-// ---------- Launch countdown ----------
-// Open access (no invite needed): 5 PM in Chicago on Dec 15 (CST, UTC-6). The date shown to visitors is in index.html.
-const LAUNCH_AT = Date.parse("2026-12-15T17:00:00-06:00");
-const countdown = document.querySelector("[data-countdown]");
-if (countdown) {
-  // Each number slides in when it changes
-  const setUnit = (name, value) => {
-    const el = countdown.querySelector(`[data-unit="${name}"]`);
-    const text = String(value).padStart(2, "0");
-    if (el.textContent === text) return;
-    el.textContent = text;
-    if (!reduceMotion) flash(el, "is-ticking", 420);
-  };
-  const tick = () => {
-    const left = LAUNCH_AT - Date.now();
-    if (left <= 0) {
-      countdown.hidden = true;
-      return;
-    }
-    const seconds = Math.ceil(left / 1000);
-    setUnit("days", Math.floor(seconds / 86400));
-    setUnit("hours", Math.floor(seconds / 3600) % 24);
-    setUnit("minutes", Math.floor(seconds / 60) % 60);
-    setUnit("seconds", seconds % 60);
-    setTimeout(tick, left % 1000 || 1000);
-  };
-  tick();
-}
-
 // ---------- Scroll reveal ----------
 const revealObserver = new IntersectionObserver(
   (entries) => entries.forEach((e) => {
@@ -114,14 +83,14 @@ const revealObserver = new IntersectionObserver(
 document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
 // ---------- Nav: one green action per viewport ----------
-// The nav button is plain glass while a signup form is on screen, and green otherwise.
+// The nav's "Get the app" is plain glass while an App Store button is on screen, and green otherwise.
 const nav = document.querySelector(".nav");
-const visibleForms = new Set();
-const formWatcher = new IntersectionObserver((entries) => {
-  entries.forEach((e) => (e.isIntersecting ? visibleForms.add(e.target) : visibleForms.delete(e.target)));
-  nav.classList.toggle("is-away", visibleForms.size === 0);
+const visibleAppButtons = new Set();
+const appButtonWatcher = new IntersectionObserver((entries) => {
+  entries.forEach((e) => (e.isIntersecting ? visibleAppButtons.add(e.target) : visibleAppButtons.delete(e.target)));
+  nav.classList.toggle("is-away", visibleAppButtons.size === 0);
 });
-document.querySelectorAll(".join-wrap").forEach((el) => formWatcher.observe(el));
+document.querySelectorAll("main .get-app").forEach((el) => appButtonWatcher.observe(el));
 
 // ---------- Nav: mark the section being read ----------
 const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
@@ -245,7 +214,7 @@ new IntersectionObserver(([e]) => {
 const heroJoin = document.getElementById("hero-join");
 const heroTag = heroJoin.querySelector("[data-hero-tag]");
 const heroStatus = document.getElementById("hero-game-status");
-const heroSignup = hero.querySelector(".join-wrap");
+const heroGetApp = hero.querySelector(".get-app");
 
 heroJoin.addEventListener("click", () => {
   const joined = hero.classList.toggle("is-joined");
@@ -258,7 +227,7 @@ heroJoin.addEventListener("click", () => {
   render(heroStatus, "hero.joined.status");
   if (reduceMotion) return;
   flash(hero, "is-cheering", 1100); // the others hop
-  if (!heroSignup.querySelector("form.join").hidden) flash(heroSignup, "is-nudged", 1400); // then the real signup asks for a look
+  flash(heroGetApp, "is-nudged", 1400); // then the App Store button asks for a look
 });
 
 // The court and the players drift a few pixels with the pointer
@@ -405,8 +374,9 @@ demoSave.addEventListener("click", () => {
   demo.take();
 });
 
-// ---------- Waitlist ----------
-// Step 1: email only. Step 2: role and campus. Step 3: personal invite.
+// ---------- Mailing list ----------
+// Optional, and separate from signing up in the app. Step 1: email only. Step 2: role and campus.
+// Step 3: a personal share link. The endpoint and request fields are the same ones the waitlist used.
 const REQUEST_TIMEOUT_MS = 12000;
 const joinForms = [...document.querySelectorAll("form.join")];
 const dialog = document.getElementById("details");
@@ -421,7 +391,7 @@ const shareWhatsapp = document.getElementById("share-whatsapp");
 const shareNative = document.getElementById("share-native");
 const shareStatus = document.getElementById("share-status");
 const copyLink = document.getElementById("copy-link");
-let signup = null; // { email, token, referralCode, position } from step 1
+let signup = null; // { email, token, referralCode } from step 1
 let joinPending = false;
 
 // ?ref= is either a tagged link for a community (lowercase letters, digits and hyphens, up to 32,
@@ -479,22 +449,17 @@ async function post(payload) {
   } finally {
     clearTimeout(timeout);
     const elapsedMs = Math.round(performance.now() - startedAt);
-    console.debug(`[masUNO] waitlist ${payload.action}: ${outcome}, ${elapsedMs} ms`);
+    console.debug(`[masUNO] mailing list ${payload.action}: ${outcome}, ${elapsedMs} ms`);
   }
 }
 
 // Which success message to show for the Apps Script's answer. It adds status only when the app's
-// waitlist answered: "approved" and "member" can already get in; "not_school" gets the school-email hint.
+// backend answered: "approved" and "member" can already use the app; "not_school" gets the school-email hint.
+// The answer can also carry a position from the old waitlist: it's never shown.
 function doneKey(res) {
   if (res.status === "approved" || res.status === "member") return "done.inApp";
   if (res.status === "not_school") return res.duplicate ? "done.duplicateHint" : "done.hint";
   return res.duplicate ? "done.duplicate" : "done.joined";
-}
-
-// The place to show: only a real number, and only when they're in the app's queue (or it's the Sheet's place)
-function placeFor(res) {
-  if (res.status === "approved" || res.status === "member") return 0;
-  return Number(res.position) > 0 ? Number(res.position) : 0;
 }
 
 function markJoined(key) {
@@ -506,7 +471,7 @@ function markJoined(key) {
   });
 }
 
-function waitlistShareUrl() {
+function shareUrl() {
   const url = new URL(window.location.href);
   url.hash = "";
   url.search = "";
@@ -515,7 +480,7 @@ function waitlistShareUrl() {
 }
 
 function updateShareLinks() {
-  const url = waitlistShareUrl();
+  const url = shareUrl();
   shareLink.value = url;
   shareWhatsapp.href = `https://wa.me/?text=${encodeURIComponent(`${t("share.message")} ${url}`)}`;
 }
@@ -530,7 +495,6 @@ function showStep(step) {
 function showShare() {
   showStep("share");
   dialog.querySelector("#host-invite").hidden = !["host", "both"].includes(detailsForm.elements.role.value);
-  if (signup?.position) render(dialog.querySelector("[data-share-position]"), "dlg.sharePosition", { n: signup.position });
   updateShareLinks();
   render(shareStatus, "share.note");
   shareStep.querySelector("h2").focus?.();
@@ -601,12 +565,9 @@ joinForms.forEach((form) => {
         if (dialog.open) dialog.close();
         return;
       }
-      const position = placeFor(res);
-      signup = { email, token: res.token, referralCode: res.referralCode, position };
+      signup = { email, token: res.token, referralCode: res.referralCode };
       markJoined(doneKey(res));
-      const title = dialog.querySelector("[data-title]");
-      if (position) render(title, "dlg.position", { n: position });
-      else render(title, "dlg.title");
+      render(dialog.querySelector("[data-title]"), "dlg.title");
       setDetailsPending(false);
     } catch (err) {
       console.error(err);
@@ -621,12 +582,6 @@ joinForms.forEach((form) => {
   });
 });
 
-// Host CTA: jump to the final signup with "Fill my plans" pre-selected for step 2
-document.querySelectorAll("a[data-role]").forEach((a) => a.addEventListener("click", () => {
-  detailsForm.elements.role.value = a.dataset.role;
-  document.getElementById("cta-email").focus({ preventScroll: true });
-}));
-
 dialog.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => dialog.close()));
 detailsSkip.addEventListener("click", () => { if (signup) showShare(); });
 dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
@@ -634,7 +589,7 @@ dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(
 shareWhatsapp.addEventListener("click", () => render(shareStatus, "share.opened"));
 shareNative.addEventListener("click", async () => {
   try {
-    await navigator.share({ title: "masUNO", text: t("share.message"), url: waitlistShareUrl() });
+    await navigator.share({ title: "masUNO", text: t("share.message"), url: shareUrl() });
     render(shareStatus, "share.done");
   } catch (err) {
     if (err.name !== "AbortError") render(shareStatus, "share.copyFallback");
@@ -643,7 +598,7 @@ shareNative.addEventListener("click", async () => {
 
 copyLink.addEventListener("click", async () => {
   try {
-    await navigator.clipboard.writeText(waitlistShareUrl());
+    await navigator.clipboard.writeText(shareUrl());
     render(shareStatus, "share.copied");
     flash(copyLink, "is-done", 450);
   } catch (_) {
