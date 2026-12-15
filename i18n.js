@@ -297,7 +297,7 @@ const ES = {
   "masUNO is made by Ricardo, Arianna, Emilio and Ethan, a four-person student team. You can reach us at": "masUNO es un proyecto de Ricardo, Arianna, Emilio y Ethan, un equipo de cuatro estudiantes. Puedes escribirnos a",
   "Your data is stored in Google Sheets, and the site is hosted on GitHub Pages. We don't share it with anyone else unless the law requires it. This site doesn't use cookies, analytics or ad trackers. If you switch languages, your browser remembers the choice on your device.": "Guardamos tus datos en Google Sheets y el sitio está alojado en GitHub Pages. No los compartimos con terceros, salvo que la ley lo exija. Este sitio no usa cookies, herramientas de analítica ni rastreadores de publicidad. Si cambias de idioma, tu navegador recuerda esa elección en tu dispositivo.",
   "How long we keep it": "Cuánto tiempo los conservamos",
-  "We keep your data while we're still bringing masUNO to new campuses, or until you ask us to delete it. If we stop working on masUNO, we'll delete the list.": "Conservamos tus datos mientras sigamos llevando masUNO a nuevos campus, o hasta que nos pidas eliminarlos. Si dejamos de trabajar en masUNO, eliminaremos la lista.",
+  "We keep your data until you unsubscribe or ask us to delete it. If we stop working on masUNO, we'll delete the list.": "Conservamos tus datos hasta que te des de baja o nos pidas eliminarlos. Si dejamos de trabajar en masUNO, eliminaremos la lista.",
   "Your rights": "Tus derechos",
   "To do any of this, email": "Para ejercer cualquiera de estos derechos, escribe a",
   "from the address you signed up with. We'll answer within the time limits set by law.": "desde el correo con el que te registraste. Te responderemos dentro de los plazos que marca la ley.",
