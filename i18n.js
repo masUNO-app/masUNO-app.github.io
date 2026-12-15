@@ -3,6 +3,16 @@
 const STORAGE_KEY = "masUNO-language";
 
 const ES = {
+  // What's new: masUNO 1.1.1
+  "masUNO 1.1.1 is here.": "Llegó masUNO 1.1.1.",
+  "Group chat links.": "Enlaces a chats de grupo.",
+  "Add a Discord or WhatsApp invite to any plan, in person or online. Everyone who joins opens it with one tap.": "Agrega una invitación de Discord o WhatsApp a cualquier plan, en persona o en línea. Quienes se apunten la abren con un toque.",
+  "Chat.": "Chat.",
+  "Your message time now shows under your last message, and the newest message stays right above where you type.": "La hora de tu mensaje ahora aparece debajo de tu último mensaje, y el mensaje más reciente se queda justo arriba de donde escribes.",
+  "Smoother switching between the in-person map and online lobbies.": "Cambiar entre el mapa de planes en persona y las partidas en línea ahora es más fluido.",
+  "Opening masUNO from a notification no longer crashes the app.": "Abrir masUNO desde una notificación ya no hace que la app se cierre.",
+  "Everything new works in English and Spanish, and with VoiceOver.": "Todo lo nuevo funciona en inglés y español, y con VoiceOver.",
+  "December 10, 2026": "10 de diciembre de 2026",
   "More schools": "Más escuelas",
   "Made for everyone.": "Para todos.",
   "Push notifications that weren’t arriving now arrive.": "Las notificaciones push que no llegaban ya llegan.",
@@ -32,7 +42,7 @@ const ES = {
   "Hosts can let only students from their school join, in person or online. Everyone else still sees the plan, marked with the school.": "Quien organiza puede dejar que solo se unan estudiantes de su escuela, en persona o en línea. Los demás siguen viendo el plan, marcado con la escuela.",
   "Find pickup sports and online esports plans with verified students across schools. Join an open spot or host your own plan.": "Encuentra planes de deportes y esports en línea con estudiantes verificados de distintas universidades. Apúntate a un lugar libre o arma tu propio plan.",
   "Find campus plans and online lobbies that need one more person.": "Encuentra planes en el campus y partidas en línea a los que les falta una persona.",
-  "Get masUNO 1.1": "Descarga masUNO 1.1",
+  "Get masUNO 1.1.1": "Descarga masUNO 1.1.1",
   "Read the 1.1 release notes": "Lee las novedades de la 1.1",
   "Online map showing open lobby counts in the United States and Mexico": "Mapa en línea con el número de partidas abiertas en Estados Unidos y México",
   "Map filters with Only my campus turned on": "Filtros del mapa con Solo mi campus activado",
