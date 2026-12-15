@@ -4,7 +4,7 @@ import test from "node:test";
 import vm from "node:vm";
 
 const source = await readFile(new URL("../script.js", import.meta.url), "utf8");
-const waitlistSource = source.slice(source.indexOf("// ---------- Waitlist ----------"));
+const waitlistSource = source.slice(source.indexOf("// ---------- Mailing list ----------"));
 
 class FakeElement {
   constructor() {
@@ -70,7 +70,7 @@ function response(json) {
 function setup({ search = "" } = {}) {
   const requests = [];
   const documentListeners = {};
-  const joinForms = [0, 1].map(() => {
+  const joinForms = [0].map(() => { // the page has one form, at the bottom
     const form = new FakeElement();
     form.elements = { email: new FakeElement(), website: new FakeElement() };
     const status = new FakeElement();
@@ -134,7 +134,7 @@ function setup({ search = "" } = {}) {
     addEventListener: (type, listener) => { (documentListeners[type] ||= []).push(listener); },
   };
   const messages = {
-    "form.submit": "Join the waitlist",
+    "form.submit": "Keep me posted",
     "form.sending": "Adding you…",
     "form.invalid": "Invalid email",
     "form.error": "Request error",
@@ -145,11 +145,9 @@ function setup({ search = "" } = {}) {
     "done.duplicateHint": "Duplicate, use a school email",
     "done.inApp": "Already in the app",
     "done.details": "Details saved",
-    "dlg.title": "You're in",
+    "dlg.title": "You'll get masUNO updates",
     "dlg.pendingTitle": "Almost there",
     "dlg.confirming": "Confirming your registration…",
-    "dlg.position": "You're in · #{n} on the list",
-    "dlg.sharePosition": "#{n} on the list",
     "dlg.save": "Save",
     "dlg.saving": "Saving…",
     "dlg.error": "Details error",
@@ -210,7 +208,7 @@ test("opens details immediately and confirms only after the server succeeds", as
   await pending;
   assert.equal(signup.form.hidden, true);
   assert.equal(signup.doneText.textContent, "Joined");
-  assert.equal(state.title.textContent, "You're in · #42 on the list");
+  assert.equal(state.title.textContent, "You'll get masUNO updates");
   assert.equal(state.detailsSave.disabled, false);
   assert.equal(state.detailsSkip.disabled, false);
   assert.equal(state.dialog.attributes["aria-busy"], "false");
@@ -222,7 +220,7 @@ test("opens details immediately and confirms only after the server succeeds", as
   await saving;
   assert.equal(Object.fromEntries(state.requests[1].options.body).token, "private-token");
   assert.equal(state.shareStep.hidden, false);
-  assert.equal(state.sharePosition.textContent, "#42 on the list");
+  assert.equal(state.sharePosition.textContent, "");
 });
 
 test("a network failure does not show a false confirmation and can be retried", async () => {
@@ -238,7 +236,6 @@ test("a network failure does not show a false confirmation and can be retried", 
   assert.equal(signup.done.hidden, true);
   assert.equal(signup.status.textContent, "Request error");
   assert.equal(signup.button.disabled, false);
-  assert.equal(state.joinForms[1].button.disabled, false);
 });
 
 test("a duplicate closes the pending dialog and shows the existing-registration message", async () => {
@@ -278,17 +275,20 @@ async function join(answer) {
   return { state, signup };
 }
 
-test("a waiting status shows the app's place", async () => {
+test("a position from the server is never shown", async () => {
   const { state, signup } = await join({ ok: true, status: "waiting", position: 7, token: "t", referralCode: "R" });
   assert.equal(signup.doneText.textContent, "Joined");
-  assert.equal(state.title.textContent, "You're in · #7 on the list");
+  assert.equal(state.title.textContent, "You'll get masUNO updates");
+  await state.detailsSkip.dispatch("click");
+  assert.equal(state.shareStep.hidden, false);
+  assert.equal(state.sharePosition.textContent, "");
 });
 
 test("approved and member people are told they can already get in, with no place", async () => {
   for (const status of ["approved", "member"]) {
     const { state, signup } = await join({ ok: true, status, position: 9, token: "t", referralCode: "R" });
     assert.equal(signup.doneText.textContent, "Already in the app");
-    assert.equal(state.title.textContent, "You're in");
+    assert.equal(state.title.textContent, "You'll get masUNO updates");
   }
   const dup = await join({ ok: true, duplicate: true, status: "member", referralCode: "R" });
   assert.equal(dup.signup.doneText.textContent, "Already in the app");
@@ -298,7 +298,7 @@ test("approved and member people are told they can already get in, with no place
 test("a non-school email keeps the success copy and adds the school-email hint", async () => {
   const fresh = await join({ ok: true, status: "not_school", position: 5, token: "t", referralCode: "R" });
   assert.equal(fresh.signup.doneText.textContent, "Joined, use a school email");
-  assert.equal(fresh.state.title.textContent, "You're in · #5 on the list");
+  assert.equal(fresh.state.title.textContent, "You'll get masUNO updates");
   const dup = await join({ ok: true, duplicate: true, status: "not_school", referralCode: "R" });
   assert.equal(dup.signup.doneText.textContent, "Duplicate, use a school email");
 });

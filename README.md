@@ -1,19 +1,19 @@
 # masUNO landing page
 
-The landing page and waitlist for masUNO. It's plain HTML, CSS and JS with no build step. Run `npm run dev` for a local preview on port 7100 (no dependency installation needed).
+The landing page and optional mailing list for masUNO. It's plain HTML, CSS and JS with no build step. Run `npm run dev` for a local preview on port 7100 (no dependency installation needed).
 
 - **Live site:** https://masuno-app.github.io/ (GitHub Pages, deployed from `main`)
-- **Waitlist:** connected. Signups go to the **Waitlist** tab of the masUNO waitlist Google Sheet through the Apps Script in `apps-script/Code.gs`.
+- **Mailing list:** connected. Since open access (Dec 15, 2026) the old waitlist form is an optional mailing list. Signups still go to the **Waitlist** tab of the masUNO waitlist Google Sheet through the Apps Script in `apps-script/Code.gs`.
 
 ```
 index.html          page content
 privacy.html        app privacy and terms, linked from the app, App Store Connect and the footer
-waitlist-privacy.html  waitlist privacy notice, linked under each form and in the footer
+waitlist-privacy.html  mailing list privacy notice (kept at its old URL), linked under the form, in the FAQ and in the footer
 support.html        support page (the App Store Connect Support URL), linked in the footer
 whats-new.html      "What's new": what changed in each app release, newest first, linked in the footer
 i18n.js             Spanish translations, browser-language detection and the language toggle
 styles.css          tokens from the app's design language (v2.0: sport and esports colors, courts, Liquid Glass) and all animations
-script.js           interactions, the open-access countdown (LAUNCH_AT) and the waitlist (set WAITLIST_ENDPOINT here)
+script.js           interactions and the mailing list form (set WAITLIST_ENDPOINT here)
 apps-script/Code.gs Google Apps Script that writes signups to a Sheet
 assets/screens/     English and Spanish app screenshots for the homepage
 assets/people/      persona photos (not used by this design; people are colored initials, as in the app)
@@ -67,9 +67,9 @@ If `WAITLIST_ENDPOINT` still starts with `PASTE_`, the form doesn't send anythin
 
 </details>
 
-**How signup works:** people enter just their email, in the hero or at the bottom of the page. That adds a row right away and opens a founding-player popup showing their place in line with two optional questions: player or host and campus. Saving or skipping opens the invitation step, where they can share a personal `?ref=CODIGO` invite through WhatsApp, the native share sheet or the copy button. The private edit token and email are never included in shared links.
+**How the mailing list works:** the App Store button is the main action everywhere. The only form is under it at the bottom of the page (`#updates`), and it doesn't create an app account. Entering an email adds a row right away and opens a popup with two optional questions: player or host and campus. The page never shows a place in line, even when the Apps Script returns `position`. Saving or skipping opens the share step, where they can share a personal `?ref=CODIGO` link to the site through WhatsApp, the native share sheet or the copy button. The private edit token and email are never included in shared links.
 
-The **Get early access as a host** button in the "I need players" tab jumps to the bottom form and pre-selects "Fill my plans" in that popup. The role is only saved if they answer the popup, so a host who skips it shows up with a blank Role. People who select host or both also see a small email contact for founding-host onboarding.
+The **Get the app to host** button in the "I need players" tab links to the App Store. The role is only saved if people answer the popup, so someone who skips it shows up with a blank Role. People who select host or both also see a small email contact for founding-host onboarding.
 
 **What gets saved:** join time, email, role, campus, source, when details were added, country, a public referral code and the referring code when the invite belongs to an existing signup. The existing **Sports** column stays in place so historical values and column positions are preserved, but the signup no longer collects or updates sports. Source comes from `?ref=` or `?utm_source=` in the link, so campaign tags still work. **Referred by** is only filled when `?ref=` matches an existing personal code. A hidden Token column stops anyone from editing someone else's row. Country (`Mexico`, `USA` or `Other`) is an estimate from the browser's time zone, so it shows where the device is at signup, not where someone is from; Campus is the better signal when they fill it in. It's blank for signups from before the column was added.
 
@@ -116,7 +116,7 @@ Labels can use lowercase letters, digits and hyphens, up to 32 characters (`?ref
 There are two notices, each in English and Spanish (the Spanish text is in `i18n.js`):
 
 - **`privacy.html`** covers the app. It's the Privacy Policy URL in App Store Connect (`https://masuno-app.github.io/privacy`), and the app opens it from onboarding and Settings. Every claim on it has to match what the build under review does, and the App Privacy answers in App Store Connect have to match the page.
-- **`waitlist-privacy.html`** covers this website's waitlist. Every form links to it, because the page collects emails and Mexican data-protection law (LFPDPPP) requires a notice.
+- **`waitlist-privacy.html`** covers this website's mailing list (formerly the waitlist). The form links to it, because the page collects emails and Mexican data-protection law (LFPDPPP) requires a notice.
 
 When you change either page:
 

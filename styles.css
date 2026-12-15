@@ -213,7 +213,7 @@ symbol[id^="court-"] rect, symbol[id^="court-"] path, symbol[id^="court-"] circl
 .language-toggle { display: flex; padding: 3px; border-radius: var(--r-pill); background: #1F26380F; }
 .language-toggle button { height: 38px; min-width: 40px; padding: 0 8px; border: 0; border-radius: var(--r-pill); background: none; font-size: 13px; font-weight: 800; color: var(--ink-2); cursor: pointer; transition: background .2s, color .2s; }
 .language-toggle button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px #1F263824; }
-/* One green action per viewport: the nav turns green once no signup form is on screen */
+/* One green action per viewport: the nav turns green once no App Store button is on screen */
 .nav.is-away .nav-cta {
   color: #fff;
   background: linear-gradient(180deg, #1A9467, #12825A);
@@ -369,31 +369,23 @@ symbol[id^="court-"] rect, symbol[id^="court-"] path, symbol[id^="court-"] circl
 .h1-to { display: block; }
 .strike { position: relative; display: inline-block; white-space: nowrap; }
 .strike::after { content: ""; position: absolute; left: -2%; right: -2%; top: 54%; height: .1em; border-radius: 9999px; background: var(--ink); transform: scaleX(0); transform-origin: left; animation: strike .6s .5s var(--ease) forwards; }
-.hero-head .lede { margin-top: 16px; max-width: 34ch; }
+.hero-side .lede { max-width: 34ch; }
 /* minmax(0, …) keeps a long button label (Spanish) from widening the column past the card */
-.hero-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; }
+.hero-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
 
-/* Launch countdown */
-.countdown { display: grid; gap: 10px; }
-.countdown-label { display: inline-flex; align-items: center; gap: 7px; justify-self: start; padding: 4px 13px 4px 9px; border-radius: var(--r-pill); background: var(--mint); font-size: 14px; font-weight: 800; }
-.countdown-label .i { width: 16px; height: 16px; color: var(--primary); stroke-width: 2.6; }
-.countdown-units { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-html:not(.js) .countdown-units { display: none; }
-.countdown-unit { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 11px 4px 9px; overflow: hidden; border: 1px solid var(--hairline); border-radius: 18px; background: var(--surface-2); font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
-.countdown-unit strong { display: block; font-size: clamp(26px, 2.6vw, 32px); font-weight: 900; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--ink); }
-.countdown-unit strong.is-ticking { animation: tick .4s var(--ease); }
+/* Open access label, above the lede */
+.open-label { display: inline-flex; align-items: center; gap: 7px; justify-self: start; padding: 4px 13px 4px 9px; border-radius: var(--r-pill); background: var(--mint); font-size: 14px; font-weight: 800; }
+.open-label .i { width: 16px; height: 16px; color: var(--primary); stroke-width: 2.8; }
 
 /* App download, under the lede */
-.get-app { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 26px; }
+.get-app { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 10px; }
 .get-app .btn { gap: 8px; }
 .get-app .btn .i { width: 19px; height: 19px; stroke-width: 2.6; }
 .get-app-note { font-size: 14px; line-height: 1.35; color: var(--ink-2); }
 .get-app-note strong { display: block; font-size: 15px; font-weight: 800; color: var(--ink); }
 
-.launch-note { margin-bottom: 12px; font-size: 15px; line-height: 1.4; color: var(--ink-2); }
-.launch-note strong { display: block; font-size: 16px; font-weight: 800; color: var(--ink); }
 
-/* ---------- Waitlist form ---------- */
+/* ---------- Mailing list form ---------- */
 /* The button drops under the field, full width, when the two no longer fit on one line */
 .join-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .join-row .btn { flex: 1 0 auto; }
@@ -406,8 +398,8 @@ html:not(.js) .countdown-units { display: none; }
 .join input[type="email"]:focus { background: var(--surface); }
 .join.is-invalid input[type="email"] { border-color: var(--danger); }
 .join.is-invalid .join-row { animation: shake .35s ease; }
-/* After someone takes the spot in the hero, the real signup button asks for attention once */
-.join-wrap.is-nudged .join .btn { animation: nudge 1.3s ease-out; }
+/* After someone takes the spot in the hero, the App Store button asks for attention once */
+.get-app.is-nudged .btn { animation: nudge 1.3s ease-out; }
 .hp { position: absolute; left: -9999px; }
 .join-status { min-height: 0; font-size: 14px; font-weight: 700; color: var(--error); }
 .join-status:not(:empty) { margin-top: 8px; }
@@ -679,8 +671,12 @@ html:not(.js) .update-step { cursor: default; pointer-events: none; }
 .cta-card { position: relative; max-width: 760px; margin: -110px auto 0; padding: clamp(28px, 4vw, 48px); background: var(--surface); border-radius: var(--r-sheet); box-shadow: var(--shadow-float); text-align: center; }
 .payoff { font-size: 18px; font-weight: 800; color: var(--ink-2); margin-bottom: 10px; }
 .cta-card .lede { margin-top: 10px; }
-.cta-card .join-wrap { margin: 22px auto 0; max-width: 540px; }
-.cta-card .launch-note { margin-bottom: 16px; }
+.cta-card .get-app { justify-content: center; margin-top: 24px; }
+.cta-card .get-app-note { text-align: left; max-width: 34ch; }
+/* The optional mailing list sits under the App Store button, separate from signing up */
+.cta-card .join-wrap { margin: 30px auto 0; padding-top: 26px; max-width: 540px; border-top: 1px solid var(--hairline); }
+.mailing-title { font-size: 19px; font-weight: 900; letter-spacing: -.01em; }
+.mailing-sub { margin: 4px 0 14px; font-size: 15px; line-height: 1.4; color: var(--ink-2); }
 
 /* ---------- Footer ---------- */
 .footer { background: var(--bg); color: var(--ink-2); padding: 0 0 36px; }
@@ -729,8 +725,6 @@ html:not(.js) .update-step { cursor: default; pointer-events: none; }
 .sheet-success { text-align: center; justify-items: center; }
 .sheet-success .founder-badge { justify-self: center; }
 .sheet-success h2 { max-width: 20ch; }
-.share-position { margin-top: 6px; font-weight: 800; color: var(--accent-text); }
-.share-position:empty { display: none; }
 /* You, and the five spots your invite can fill */
 .share-row { display: flex; justify-content: center; gap: 6px; margin-top: 18px; }
 .share-row > * { --s: 44px; }
@@ -792,7 +786,6 @@ html:not(.js) .update-step { cursor: default; pointer-events: none; }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 @keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14px); } }
 @keyframes burst { from { opacity: 1; box-shadow: 0 0 0 0 #FFFFFFE6; } to { opacity: 0; box-shadow: 0 0 0 34px #FFFFFF00; } }
-@keyframes tick { from { opacity: 0; translate: 0 40%; } }
 @keyframes nudge { 0% { box-shadow: 0 0 0 0 #12825A8C; } 100% { box-shadow: 0 0 0 18px #12825A00; } }
 @keyframes shake { 25% { transform: translateX(-5px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
 @keyframes pin-drop { from { translate: 0 -46px; opacity: 0; } }
