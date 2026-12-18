@@ -64,6 +64,7 @@ const ES = {
   "Chat tags.": "Etiquetas del chat.",
   "Add a short tag beside your name in Edit profile.": "Agrega una etiqueta corta junto a tu nombre en Editar perfil.",
   "Illinois Tech students can sign up with @illinoistech.edu too.": "Los estudiantes de Illinois Tech también pueden registrarse con @illinoistech.edu.",
+  "December 15, 2026": "15 de diciembre de 2026",
   // What's new: masUNO 1.1.1
   "masUNO 1.1.1 is here.": "Llegó masUNO 1.1.1.",
   "Group chat links.": "Enlaces a chats de grupo.",
