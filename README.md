@@ -131,7 +131,7 @@ When someone asks to see, correct or delete their waitlist data, find their row 
 
 - **Plans.** Use “plan” for what students join or host. The hero opens on Valorant and rotates through esports and sports using each activity’s color. The online view shows esports lobbies, and the in-person map shows plans at a place.
 - **Every year, not just freshmen.** masUNO is for students in any year. Don't describe people as freshmen or first-years, in either language.
-- **School access.** Verified students can see plans across schools, with campus-only joining available to hosts. Use eligible school email, invite-code and waitlist language, and avoid implying school partnerships or endorsements.
+- **School access.** Verified students can see plans across schools, with campus-only joining available to hosts. Use open sign-up language: anyone with an eligible school email can sign up, with no invite code needed. Avoid implying school partnerships or endorsements.
 - **Never frame people as lonely.** Don't lead with loneliness stats or "making friends is hard." The angle is the opposite: the plan is looking for *you*, and you're the one they need.
 - **Only describe what the app does.** Full plans stay on the map. With auto-repost on, a full plan moves back to the top when a spot opens. The online map counts only joinable lobbies.
 - **Both sides should be visible.** Players are the main audience, but the host's problem (refilling a no-show faster than the group chat) appears in the hero, the story section, the "I need players" tab and the FAQ. Keep it there when you change things.
